@@ -147,10 +147,10 @@
           />
         </template>
         <template v-else-if="isTransferrableForm">
-          <div class="w-100 h-100 d-flex border-thin d-flex flex-column pa-4 ga-4">
-            <div v-for="(value, key) in selectedService?.bank_details ?? {}" :key="key" class="">
-              <h6 class="text-body-large font-weight-bold " >{{ $headline(key) }}</h6>
-              <p class="text-body-large" >{{ value }}</p>
+          <div class="w-100 h-100 d-flex border-thin d-flex flex-column pa-4 ga-2">
+            <div v-for="(value, key) in selectedService?.bank_details ?? {}" :key="key" class="bank-detail">
+              <h6 class="text-body-large font-weight-bold ma-0">{{ $headline(key) }}</h6>
+              <p class="text-body-large ma-0">{{ value }}</p>
             </div>
             <ue-form
               ref="transferForm"
@@ -695,13 +695,13 @@ export default {
     text-align: center;
     margin: 1.5rem 0;
   }
-  .v-btn {
-    background-color: #f5f5f5;
+  // .v-btn {
+  //   background-color: #f5f5f5;
 
-    &:hover {
-      background-color: #e0e0e0;
-    }
-  }
+  //   &:hover {
+  //     background-color: #e0e0e0;
+  //   }
+  // }
   .service-container{
     display:flex;
     // flex-flow: row;
@@ -754,6 +754,13 @@ export default {
 </style>
 
 <style lang="scss">
+  .bank-detail {
+    h6,
+    p {
+      margin: 0;
+      line-height: 1.4;
+    }
+  }
   .service-container{
     .v-label {
       color: #20363B !important;
