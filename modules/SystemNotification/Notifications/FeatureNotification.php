@@ -569,11 +569,13 @@ abstract class FeatureNotification extends Notification implements ShouldQueue
         if ($moduleName && $routeName) {
             $module = Modularous::find($moduleName);
 
+            $moduleRouteTableOptions = $module->moduleRoute($routeName)->tableOptions();
+
             $routeConfig = $module->getRouteConfig($routeName);
 
             $defaultEditOnModal = config('modularous.default_table_attributes.editOnModal', true);
 
-            $editOnModal = data_get($routeConfig, 'table_options.editOnModal', $defaultEditOnModal);
+            $editOnModal = data_get($moduleRouteTableOptions, 'editOnModal', data_get($routeConfig, 'table_options.editOnModal', $defaultEditOnModal));
 
             if ($editOnModal) {
                 return $module->getRouteActionUrl(
