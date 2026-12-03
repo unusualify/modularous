@@ -2,6 +2,252 @@
 
 All notable changes to `modularous` will be documented in this file
 
+## v12.12.0 - 2026-12-03
+
+### :rocket: Features
+
+- implement surface utility for consistent styling across components by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/93f6454261f55733b7e38f7e3d40387583766609
+- enhance profile editing with new header schema and avatar handling by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/73bd54d38ccc974f63c569cd92c6ac532932be92
+- introduce metric cards for dashboard with new components and widget by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/eb922de31a16532ff62419c736ad8d0eae4afd5b
+- add VStepper component with customizable header styles by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/e63fc2b132e0bb4a5476d1419ae8e2507fe6aa5a
+- enhance theme handling and organization by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/7d31a4930f03045fc2f8308a82d79317a87a8437
+- enhance chat component with read-only notice and disabled text handling by @celikerde in https://github.com/unusualify/modularous/commit/55ed3e4129de69f430b1e3edf4328c1990c067ea
+- add wellPrint prop for enhanced description rendering by @celikerde in https://github.com/unusualify/modularous/commit/0556262d1539dd473cf5a7daddeab1fed108a737
+- add wellPrint prop for conditional subtitle rendering by @celikerde in https://github.com/unusualify/modularous/commit/d63f53fde862deba8d11f5d13b1f719f08b30235
+- enhance file download handling and query parameter management by @celikerde in https://github.com/unusualify/modularous/commit/e674a3f1eb53757c275ad9433a88b48c3403c869
+- refactor request payload handling and provide for table actions by @celikerde in https://github.com/unusualify/modularous/commit/92f77b615df0134ab273512058e686bbd41b03e3
+- add impersonation functionality for user actions by @celikerde in https://github.com/unusualify/modularous/commit/c0f048d16a44f71cd43b7c442f86a708144d5a56
+- add inner actions support for selected values by @celikerde in https://github.com/unusualify/modularous/commit/d8130d030f6344bdc137f3fae1860f7b558abcbc
+- add tests for impersonation functionality by @celikerde in https://github.com/unusualify/modularous/commit/819df8ca55766f875558ac7ad04c249fc58fb009
+- update English and Turkish language files with new keys by @celikerde in https://github.com/unusualify/modularous/commit/1bf6408e7eab5ecff3c7e0812fc9ea03f7991d05
+- add pinned message functionality and star management by @celikerde in https://github.com/unusualify/modularous/commit/506d58d22de03052abda829977c18e7a27a9194b
+- add configuration for chat message editing and pinning limits by @celikerde in https://github.com/unusualify/modularous/commit/b07375c186811cc70c0374278475d5160047d3e2
+- extend chat routes with new endpoints for pinned and starred messages by @celikerde in https://github.com/unusualify/modularous/commit/ef06bc0524a2f4b5d640182c5ac527520f99e502
+- enhance hydration process with new chat message features by @celikerde in https://github.com/unusualify/modularous/commit/e54aec484df8b8a496eb7ecf5fd84bf2acfd749a
+- implement chat message management features by @celikerde in https://github.com/unusualify/modularous/commit/e8e6f864a34491b45a141542ad2b3fd2f6eb40f3
+- create ChatMessageStar entity for user-specific message starring by @celikerde in https://github.com/unusualify/modularous/commit/ac1667d4e1866bb2f0e29ddfe470d096984e7d86
+- add pinned and starred message functionalities by @celikerde in https://github.com/unusualify/modularous/commit/668957ef56b7db67c613a9de5b19639572a1cbea
+- enhance message retrieval and editing functionalities by @celikerde in https://github.com/unusualify/modularous/commit/18015c0d3b2700ea6dde17a2206db501877d789b
+- add scopes for pinned and starred message management by @celikerde in https://github.com/unusualify/modularous/commit/d90c5e05270f90d64e746a862bdd31ff2292f8fd
+- enhance chat input and message display features by @celikerde in https://github.com/unusualify/modularous/commit/0318f488664865ac7de9cfb9a1808fa20511a584
+- enhance item loading and selection features by @celikerde in https://github.com/unusualify/modularous/commit/8805be49ad16bbe1ddf9f6eb4b76facee03a088d
+- add comprehensive tests for starred messages functionality by @celikerde in https://github.com/unusualify/modularous/commit/10c584fd1fbd24da1fe46ff7ef2b8920fae75bea
+- add locales helper for dynamic locale management by @celikerde in https://github.com/unusualify/modularous/commit/e729815f7efe5ebe3a74bac3c320ab7681a8472b
+- add pinnedUntil attribute for precise pin expiration by @celikerde in https://github.com/unusualify/modularous/commit/cbe080e5f8fa5b4d752fe3cc0c9b2f07e58332e9
+- add local superadmin auto-login for agent and browser testing by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/c540bf002816f577fffaa4ae5d8e8cd5ca2ea70c
+- introduce auto-height functionality for blocks and metrics by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/6796c462f467a2051920d09f8c16365042a57232
+- add card table layout with outside/inside title placement by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/2140e87f2ac8a115b659e093272f3ecc96469c2e
+- add modularous_chip helper and drop hardcoded text chips by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/e325891d043a301b1714e1c3da5247d9719af40e
+- redesign navigation drawer by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/f6adc870b3291c4677e9e5bcc0b986c20341a7a4
+- inset pill switch with small inner thumb by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/347fb7957e759a7de766e3c2699f27013035f0b9
+- track status lifecycle timestamps by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/4609b6b33a85ebddd2f1a5d78b77545ced541d45
+- V2 admin lists for users, companies and permissions by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/338cee4cea35f9a29fd495c2dd648df66f1378c9
+- V2 my-notifications list and tab groups by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/a1694893ade12716c80e9c941bb2d1eb809c3ffd
+- shared ue-hover-card component by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/ca83c460b3b8f21b4555b15cef89dd374ebe9311
+- hoverCard formatter and notification recipient column by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/225aa4a816e131408632148e726327a085c72b6f
+- transparentBody option for rows rendered as standalone cards by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/a8013a7c254ffa60b970280a68f32298eead2e4e
+- role-specific table attributes via customRow tableAttributes by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/75fcb1a105068ee1fc5d1a12abbf45ff394002b7
+- pass route form_options to index modal form and fix edit subtitle by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/8722a8f47a9c2abfecc29eab5272692d6f3cca33
+- content-width submit button and content-height modal form by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/d1d287de7887625b782ba3a61abcebe01c4c1d5b
+- rename legacy modularity key in payment parameters during v11 DB upgrade by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/9f687a96bcd300945f21cac041858eda2d5b5521
+- hasActionsDivider and actionsJustify props by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/3a94b66cfc92b6a2d500dedb535266832ed3d200
+- hasFooterDivider prop, off for index modal forms by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/6c3f412a3a306715c1e60ab9b127a7789d206412
+- opt-in awaitSource=false to load items without blocking the form by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/c7c44c2250431a4a516e565a6204393abd168218
+- md width for form modals by default by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/d27481111222339c0b5016cc2d7aad3f07009459
+- stretch generic form page to full viewport height by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/681cffcf2ffbea6cf463ceb62726375fae169e5a
+- add bordered option by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/2fc3ba5e0c10f9bf5484043f5db67ed687ba8a2f
+- render form page title outside the card by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/fb79d797af8e786aa0cd74144d0d2fc9af98b58c
+- add page layout with header row above the cards by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/9ecab7edbcfff736f409b450f3baa336d402b6ea
+- right-align actions with neutral disabled and pill buttons by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/4f60c44070404e1d557184ad13806b98ca376ba7
+- simplify process card with status tone border and compact rows by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/1551b3bd958f437e335e1af8e0138a9420069957
+- split page layout into cards with the newCard schema flag by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/295d0e4f5d46d2302cf1d74aec897ba3b2497d64
+- show client notices as callouts and use icon approve/reject actions by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/6224de5193a403f9fe0088049309c365196e8436
+- add sectionCollapsible to toggle the whole section from its header by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/d463ec6add1c6e277806cddd229d232268ba8d8f
+- match V2 companies list with full names and plain type and valid values by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/d15ed9b803ab291ccfeecb1833358866cd115ed1
+- apply V2 step header and bottom actions by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/eda849e8303cf9f6002c72a65e04015917e4d2cb
+- add bordered checkbox box variant by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/af55a8145411eea385a1ccf9dad1b8657f64a506
+- add card variant by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/366237790d29e0d226088d9d2750fe89e6121fe1
+- restyle as selectable stat card by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/711fd7bab4ee0aa86190fbc59db86246903c956a
+- support transparent step body with card sections by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/458157cec363d4f720db4aabc09e0cd83753d88d
+- add self-scrolling card section by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/c4a4ed3f7a3467d9f4066d87fdb63fca90eaa887
+- show validity status icons on tabs by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/7b19488a70e7c2f640ff1b4c123af9255a9a74f0
+- restyle select action as pill button by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/e5bfb0e0d6988e05c107beddc37667e13291b92c
+- add card segment and gap classes for transparent steps by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/6d8ce760bb465176a420970a99f4c57492a42264
+- render step summaries as separate cards by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/4ed8e21b2bdcb77a7f3673430bddd6df83a48f03
+- add tonal card variant by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/67c5074d62bfcaa40d98fb603ee6f28b8efd82a8
+- redesign preview step and order summary panel by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/ab6271294076cf7dd24f30fd817f5791e4399332
+- enhance chat component with read-only notice and disabled text handling by @web-flow in https://github.com/unusualify/modularous/commit/9c8499c9532650f4c267040b4f15af7bccba3fbd
+- prevent unnecessary updates on state change by @web-flow in https://github.com/unusualify/modularous/commit/f3acc1220d817bcce87ae522c35f49e1a4ed6c7e
+- enhance model creation logic to incorporate parent item conditions by @web-flow in https://github.com/unusualify/modularous/commit/ae3f80c80c47d575368bcaf4a2da1d52f2c78956
+- redesign message bubbles and composer by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/b02b35002cb943b57ba153de62bebf8183110e65
+- support href on metric tiles and wrap metric card labels by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/e539d3b3c46e19bc62044dd336c3405ec7af180b
+- move destructive row actions last behind a divider by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/0b56b2fcc83533b05c4b38d3b66a4fe523ce3475
+- add permission namespace upgrade command by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/5d37cba127128676b6600fd8e3c22e9f0d29c759
+- add sign-in option slot and forgot-password link in email details for improved user navigation by @celikerde in https://github.com/unusualify/modularous/commit/e23d06728dc1ae08ba50a39adbb5cb89936b3481
+- add env-driven staging guard and status command by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/bfc326aea154a111c5e214d4b42892550b9b3e53
+- lock repository, panel and query writes by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/8d14cb1c124c9f68de689355afd9a5e8ba87886d
+- lock notifications, mail, queue, schedule, http and artisan by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/51b6d59796f9db061c7564820435507de438d8b4
+- show a staging banner and document the guard by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/f7e1e4b9269fe58aefb02c18c7215d30e2b49b10
+- enhance inner action handling with async support for POST requests by @celikerde in https://github.com/unusualify/modularous/commit/c29c0400d074080973d2674276aa18f3ebd1e5a0
+- add phone validation rules by @celikerde in https://github.com/unusualify/modularous/commit/ad17194ddeb7808fe0ea5d4b1e348a3a8da9a520
+- enhance boolean input display with read-only switch and improve muted field handling by @celikerde in https://github.com/unusualify/modularous/commit/dd5f97117c0a531ae3d5d0ccfe26a4f832ef140b
+- implement upload status tracking to disable form submission during file uploads by @web-flow in https://github.com/unusualify/modularous/commit/18990b29011acd49c7cb4425a5c73c307f2e7de7
+- add avatar removal functionality with confirmation modal by @web-flow in https://github.com/unusualify/modularous/commit/7b6514febce97366a245e0a22a5adb037c0d84dd
+- enhance profile image upload handling with improved success and error feedback by @web-flow in https://github.com/unusualify/modularous/commit/0cbe95c99d7a8eedf4e41b3e2b57f9ecfb03e37c
+- add new phrases for profile picture removal and cancellation in English and Turkish by @web-flow in https://github.com/unusualify/modularous/commit/bd76f4348e4b69492e7e0f6fcf334d3b9d812fe6
+
+### :wrench: Bug Fixes
+
+- replace v-sheet with div for button container by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/5ff38978c66230ea365b45486c8a14156c7bd3b9
+- replace getRoutesStatuses with readJson for consistency by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/8e2103191f2bc4b1760a74f11772d2e2745955e9
+- correct modelNotation spread syntax in event generation by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/06e0649736e9d98e154c19908093e4bf1523053d
+- remove unnecessary flex property for improved layout consistency by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/db8dce77e21b7189738468cd70b7191e0608dd39
+- enhance label and value styling for better text handling by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/245591d2e506bde6eb2b18f7d54d66ec284d40de
+- expand um_* table mappings for type columns by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/a93a20a475a5e4ea02ef8f0fc3155112d2d105cc
+- update import path for WellPrint component by @celikerde in https://github.com/unusualify/modularous/commit/78e532bc2d7200763f902c0cdcdbf99dcc8d3ff9
+- update 'pinned_until' field to include precision by @celikerde in https://github.com/unusualify/modularous/commit/6ab212b88e63a81719ce2ddf384bd5460b4dbdff
+- improve search functionality for starred messages by @celikerde in https://github.com/unusualify/modularous/commit/8014f96d67129be1c88269a1e6deb4cb91ef0cce
+- update namespaces for Transformers and MessageStage services by @celikerde in https://github.com/unusualify/modularous/commit/87d2274640c817d378ed69711c415959b99d170e
+- handle the case in no credit-card payment service by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/b9822c244686882352b1903bcf0360e2c087e657
+- switch impersonation to CSRF-protected POST routes by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/825cd18c03fd3013d31cfcd81f02d0398fa06c26
+- default connectors without a target to uri->index by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/0dc5927b57f39c44808f97c20627c08f962d84b6
+- cascade widgetCol overrides mobile-first by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/4cd479f658ae2f7739d9a66fbb4ddb9f7641dca5
+- pass props to useValidation in setup function by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/15d929bd9c29174f34add168427c227b480db897
+- honor configured column visibility and V2 payments list by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/7ea478689748667d42bc0f32bbe50fc84afc9f01
+- integrate Traitify for enhanced response handling by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/b9c8d3490052cccfbd9a3a2f36eff3699eda9adb
+- add fixNotifications method for notifications table updates by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/f8460a902b951853c046a30aa02446c615f6e621
+- visible dropdown row action icons and V2 notifications list by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/90d0b7f20f2807f4536ed97c3a45a996e035411e
+- replace deprecated dense prop with density="comfortable" by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/de558c8aee2620b18a4f89096d80e6abac9a8104
+- fall back to legacy modularity parameters in transactionSnapshot by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/a33dcf82efffc2bef4631bf150f2386fe41c2a99
+- interpolate Laravel :placeholders and input label in rule messages by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/a75a4a9262c4491ebe69b4918ad2d52c974f40cc
+- decode JSON-encoded orders and scopes in light list mode by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/9dc918b24a06082f7e6ece3bbf43951ce394345e
+- hide header switch label, show it as tooltip by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/fa7347bd51ed7f9e798e7af69ec65c83dfb87dbb
+- show error state on the date field by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/c89987eb6ecd816de2c3ffbc64b1f4457813c82c
+- infer numeric group separator via Intl to avoid VNumberInput crash by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/d2e09eb986ae537c11b49b8ec832a7f33d1d2250
+- keep rule functions out of the source schema by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/6174b60c309a52cccbb638796f67af4ca31c8560
+- space footer divider from cards in page layout by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/3531bc29451012b7a0389239a6e2ef7029d02d67
+- let text-wrap cells wrap under vuetify cascade layers by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/4b3b07f072ba9d57ec02cac32da1ab06662831b2
+- restore spacing between gutterless rows and add button by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/fd2ee377d9ec4526696c30d0b78b49167ce0d3e4
+- apply event density to the menu activator button by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/fc9d2dc42db39805b738971bdaae497f13d15158
+- pin page form header and footer and scroll only the body by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/73e7e1afc312400d63055a60730ff2fa15619cae
+- truncate inline file names inside narrow containers by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/b920fdf5964dcc74aaf2c577e9c37efd1545d75b
+- keep detail labels from breaking mid-word by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/aeb9bb611eb5fa9d85f7f1c61c967acd14d5d3a8
+- keep page form titles in their original case by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/d74f387d55ed20a36e938701f655ba0e061285f4
+- fill transparent step body without bottom gap by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/91e3aa727cd90be640d3ef29223a33e84c1ca609
+- size step content to fit viewport and keep actions below content by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/0ac9169cfa9c23eb90f0c0476869ff4fa901d7b7
+- validate previous steps before header navigation by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/136ed8bdb9864382451d9e60807b06447eea15d4
+- update background color for final step summary by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/173c1bb35e0040c5abe09353174cebac4a92efb6
+- change button and title colors to primary for consistency by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/2213adeee4dcfef811984a42177a6b627fc6159c
+- keep controls and year grid within picker width by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/3c450446d681d4630d5a71983e3ff11bdf24b41d
+- update namespace for Modularity to Modularous and adjust user authentication logic by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/f7efdb80f1f6504e87a9a872c03c25bb352d8d25
+- expose spatie permissions missing from gate abilities by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/d93f83a614cb4e02cfad539a6ecdbff3ca05d230
+- drop theme border from surface-less form sheets by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/f37b8f34a73d84a7f6625c0bfae3e1686d27cacf
+- load module views eagerly when cms url-stale middleware is absent by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/3363ef74a3b44b311fe838fbd5dd9539ff87da8a
+- use spatie permission v6 middleware namespace by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/88d5e985a7d53e972e69789dcb2a3b4876a25c93
+- label table search and column buttons, add data table selection translations by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/90187190f3577882cdc6efed3839988f524403b7
+- capitalize and translate navigation buttons by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/a204ab5f3f79c02c27cec8f3763e46d6c0a31678
+- drop seconds from medium-time date format by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/1d8ccbc17aea9e03782f1c1f49bbdd637434d871
+- frame profile avatar and align edit badge by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/4c1bbb5da36f1eaa26ce7c5c0185817bc4318168
+- group namespaced permissions by module and route by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/376eee9f8864d3ce629c3f6d67aa35fecff0d35e
+- resolve template variables in prepended formEvents by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/de58575a9e1a56175e8e2219c1986e2de9662c86
+- pass permission prefix to custom row iterators by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/0bafed1e3567e236b22250091a0bab0290561569
+- prevent guests from accessing tags endpoint in MediaSidebar by @celikerde in https://github.com/unusualify/modularous/commit/f81f332fd20b834fc24bf2917461f842602e0e94
+- add event listener to load module presentation assets on route match by @celikerde in https://github.com/unusualify/modularous/commit/19d6f605f4aa1fdda5e58a2c6772d71f5e860bbc
+- remove color override in form configuration to prevent overlapping issues on reset password page by @celikerde in https://github.com/unusualify/modularous/commit/96f47094c0789a7dc9bd817b9f27360d9f8fe42b
+- skip impersonate action when the auth guard is not configured by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/dadc8fe6ccd9784e0ad374304c8d33ebec221555
+- prevent empty avatar submission by checking file array length by @celikerde in https://github.com/unusualify/modularous/commit/16157448214a2533a1bcea2a4744d9fdb91a813b
+- add HTTP method for impersonate action by @celikerde in https://github.com/unusualify/modularous/commit/1e23e853360e29e489404a83405a96fce9e95ce6
+- allow modularous cache commands by default by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/e6d51c710cd924884ff83ea6bf90d0fc9d8d64e0
+- add margin-bottom class conditionally for price input items by @celikerde in https://github.com/unusualify/modularous/commit/139362579787142854aa343cafe501e0e8829fa6
+- update heading ID format in table of contents for adblockers by @celikerde in https://github.com/unusualify/modularous/commit/73312de087b09e4e095e4ef03cd567e1c7d11aa4
+- update button icons for preview and submit actions by @celikerde in https://github.com/unusualify/modularous/commit/3d0c5bc3baaa5b0ba6b3db0755330d8b6db2fd96
+- rebuild inputSchema to prevent disabled fields after cancelled toggles by @celikerde in https://github.com/unusualify/modularous/commit/11e5d8c9585326b5603b82eab60cd7d0cf293742
+- update company validation test to include phone number requirement by @celikerde in https://github.com/unusualify/modularous/commit/47c7df852d43cf4161da59d7253bdc40cadcb71c
+- default VUE_APP_NAME and find the app .env from vendor installs by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/f43ed416a1d9797bdcd3b6262329cf8ab853c948
+- ensure existing fileponds are deleted when input is cleared by @web-flow in https://github.com/unusualify/modularous/commit/9d6ebc7b17d506e42dfe5a8c138333d26fb00c56
+- update validation rules to allow empty file submissions for avatar removal by @web-flow in https://github.com/unusualify/modularous/commit/262a7e5154531d439d95de1d1a014b729cbd6219
+- keep title width and wrap top controls within their own row by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/258631b20a378e5986ee684cda7ac07c0ee1f41b
+- comment out 'has_api_routes' for user module by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/b97a41f132edaf28be667efa5993e63c226de0fd
+
+### :zap: Performance
+
+- skip main filters and replaceUrl for light index requests by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/b5238235be7788bb52a3c01c00989b6d59a3c92c
+- memoize resolved modules per http request by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/5705cab9e873f1a02f78928ef80e0c7e14863e81
+- resolve permission gate abilities from user permission set by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/618f9d0ec091dd00e848f4a7c699fb3496c357f1
+- avoid per-access company query and per-model route input resolution by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/2f5da8563dcd7cfc6f397d8dbbf6dcf05b1bf6ed
+- keep gateway-backed appends out of default payment serialization by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/6f644764583294a176303149ab4b07dc62879e79
+- reuse loaded repository item when building form item by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/62534d84a1550d1e3503cdcf2fa09a958bba5d82
+- batch load spreadable content per collection instead of per retrieved model by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/ce80321ec5c0c2b5d1a9444ea8ba5623e4927908
+- resolve repeater roles lazily instead of on every retrieved model by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/75693f26083296e8c2e5f0280646886058c174e8
+- memoize newInstance trait hooks per model class by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/0f9c2cd16852075be0fe4a5eef1ee54ccb78d054
+- batch load relations for retrieved listeners when hydrating result sets by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/b90e0eeafbc88ee924a7db4459fbd686a879b49b
+- cast integer keys in creator existence queries to use morph index by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/128528a34f2f829dc53fc53e6dd22bb24c29154e
+- resolve payment service records once per request by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/bdf39fe17b17ddedd53c0ac34d7b57a45418ac9a
+- resolve repository form actions lazily by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/d565d7461ae6e6f1825e8d5d10c77ff56147318a
+- resolve eloquent relationship details lazily on boot by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/2037d09364acb2bbe1e2cbe4cde350141a290aca
+- memoize list results within get requests by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/9e4b83ce0112dfad50bbb34610fa3ec902353fe7
+
+### :recycle: Refactors
+
+- standardize border handling and improve form attributes by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/c944359703df238c799012e285a8cdeeda04de36
+- simplify form structure and enhance styling consistency by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/b7ec545ed72fb9def1cb5b6844ff73e5696bf3da
+- standardize border handling across various components by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/bb9e0fdc3ea8c135208db18a54cd7622622b99a0
+- streamline widget attributes and remove unnecessary properties by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/8d43894d51b96a8adebf2f82b7ea4c7ecf052688
+- remove unnecessary padding for cleaner layout by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/5ec563f82ee5b9fdb72944f58d157b007ed47ba2
+- update layout and styling for improved consistency by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/40582b757f54950d4de1a68478a3e0f1861b19c9
+- update layout and styling for improved user experience by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/8bfb217c6a0cae572fe3ddff0f10557f6a190a5c
+- enhance form layout consistency with fillHeight attribute by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/96bfa21927dcea527f59e93f02c8090b3c6646ed
+- use nullsafe operator for assignee and assigner attributes by @celikerde in https://github.com/unusualify/modularous/commit/2cc1c10f0668cae550e4efa532810ecd627b7ac2
+- replace v-list with custom layout for assignee display by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/97c39df9ab6871427b84c5db0a1e6fe7c338a8b6
+- adjust layout of header section for improved alignment and spacing by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/b68e3957298ed8a842612e29b6b27dba40655204
+- namespace permission names with module by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/f150e45c204afa20697fc7fb3f85ab833c5bd2c8
+- update labels to use translation functions for consistency by @celikerde in https://github.com/unusualify/modularous/commit/440138bbcf643507beb79d7558947a5ce3d760a4
+- standardize form labels and improve user interface text by @celikerde in https://github.com/unusualify/modularous/commit/4ff0dd26c27844ecb1cf196f4edd63db79c951ae
+- standardize labels and add new fields for improved clarity by @celikerde in https://github.com/unusualify/modularous/commit/23f56c93cad56f4bfd3c2cfb280244f5882a247f
+
+### :lipstick: Styling
+
+- use tinted outlined icon buttons aligned with header controls by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/8e72bc357f60e68d9b0d272b059701f6b57b5990
+- indent card section loop markup by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/3167c19bc73d71f356d0ceb365fd247e382d8029
+- streamline advanced filter menu structure and improve readability by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/b01ca4053404fabd0dbf5ea42edd6c17f8381d7e
+- lint coding styles for v12.12.0 by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/5d6bed5842733ec45915ba93daa3db8162ce6368
+
+### :white_check_mark: Testing
+
+- fix by replacing getRoutesStatuses with readJson for consistency by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/29cb7e8cf794159343a3e7e736bbdbe918fe086f
+- add module route properties and rename method for clarity by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/531355f21d5c68cd1742ae27cd57a6fa069f042e
+- update view existence check for fallback logic by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/4587d5e9006a01855e828deb49d2fe313624b2d9
+- add unit tests for handling item and disabled text conditions by @celikerde in https://github.com/unusualify/modularous/commit/6926778a81356f0dabc7d9857c5beda269dfb3e7
+- add test for null attributes when users are missing by @celikerde in https://github.com/unusualify/modularous/commit/ae02dbe17d994f47f6ffb82fa20c612cb28a981b
+- correct namespace for MessageStage service by @celikerde in https://github.com/unusualify/modularous/commit/ed192dc9938b329cefa0da9de2832f1ebd660865
+- enhance endpoint assertions and pin duration checks by @celikerde in https://github.com/unusualify/modularous/commit/f6cc63f1ad72d6ebb10ba79a30c1be55acacae14
+- enhance tests for message pinning and attributes by @celikerde in https://github.com/unusualify/modularous/commit/9cbe5e8927876eec7c41b5fb2b6f989498dc4656
+- add comprehensive tests for message editing and deletion permissions by @celikerde in https://github.com/unusualify/modularous/commit/ebbdb867df1ab2335f02fb61bc072520fc8d9004
+- enhance chat controller tests with ChatMessageService integration by @celikerde in https://github.com/unusualify/modularous/commit/2d1f9895b84a3621cb3b14b403d672af6320c40f
+- add stubs for ue-broadcast-toasts and ue-retainable-notifications components by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/32b52352f32e038113370053b558eb13f1f1d727
+- add unit tests for handling item and disabled text conditions by @web-flow in https://github.com/unusualify/modularous/commit/f76b56271dc6bcc1025aed73a94d883d798c973e
+- add tests for state change behavior in stateable model by @web-flow in https://github.com/unusualify/modularous/commit/a2dd449c1ee6eb17e1fa76698d78621f6e718a88
+- add tests for handleItemConditions functionality by @web-flow in https://github.com/unusualify/modularous/commit/52abb69c0002ae45148da7fa2971c541cd96192a
+- add test for loading deferred presentation assets on route match by @celikerde in https://github.com/unusualify/modularous/commit/149de751171d62ae6d82792fd456e0140d29bea5
+- create permissions table for guest authorization config test by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/3a8b97adfef46061ca24c1566cd805ff59a572f2
+- add soft deletes column to stateable test table by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/976f99dcdbbc9c5b43df8ce7bfcfbc1a2ae1edab
+- add unit tests for file replacement behavior in FilepondAvatar component by @celikerde in https://github.com/unusualify/modularous/commit/cf49534c7dff909591eaa2b17009e7fcd6a4bfad
+- add unit tests for rendering boolean and non-boolean inputs by @celikerde in https://github.com/unusualify/modularous/commit/a805bef4a54c42152b5c2cf6dd8680d4eca2abf2
+- add tests for upload state tracking and clearing during file uploads by @web-flow in https://github.com/unusualify/modularous/commit/2c0d7369918d59446100aaf18d02af445c10e8c2
+- add tests for avatar removal confirmation and behavior by @web-flow in https://github.com/unusualify/modularous/commit/3820bd6a1814cb181782b5c62a29cf08237c14e0
+- add test to ensure avatar is not required for profile shortcut submissions by @web-flow in https://github.com/unusualify/modularous/commit/884aa98b5aa69e8e49d6524f0f2c8ac687ba7da1
+
+### :beers: Other Stuff
+
+- remove redundant response in upload method by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/65fba7a9df1e03693e950489c27bd7325a5c8bb4
+- add new translation keys for improved UI and form labels by @celikerde in https://github.com/unusualify/modularous/commit/22787ed2360044d9e72824d4ef60ad75772bac4b
+- update jsdom to version 26.1.0 and other package dependencies by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/29158704652d00142d85783bef5fe7d200f00fc0
+- add stub for ue-emojis component in chat tests by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/d29f9c8a5a712f24cf0cdaa11b8d9f997eb7ab44
+- remove leftover buttonDensity console.log by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/0bd1ba6cbab45585452fae5c5e03c2ee4e8e89c5
+- add git commit rule without agent co-author trailer by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/80c58ecb535a9f0cecfd0362769569d1e84df541
+- document trailer-free commit via plumbing by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/1dddab70a06bce7a37c622bd6532ecd3292dd588
+- add new translation keys for improved UI and form labels by @web-flow in https://github.com/unusualify/modularous/commit/2c9efcf08a617396ca3c84c10fef27c40ebafb90
+
 ## v0.58.12 - 2026-10-20
 
 ### :wrench: Bug Fixes
