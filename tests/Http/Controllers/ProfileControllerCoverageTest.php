@@ -266,7 +266,7 @@ class ProfileControllerCoverageTest extends ModelTestCase
         View::shouldReceive('make')
             ->zeroOrMoreTimes()
             ->andReturn(Mockery::mock(ViewContract::class));
-      
+
         //  $view = Mockery::mock(ViewContract::class);
         //  View::shouldReceive('exists')->andReturn(false);
         //  View::shouldReceive('make')->andReturn($view);

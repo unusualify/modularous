@@ -4,7 +4,9 @@ namespace Unusualify\Modularous\Services;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\DB;
 use Unusualify\Modularous\Entities\Chat;
 use Unusualify\Modularous\Entities\ChatMessage;
@@ -229,8 +231,8 @@ class ChatMessageService
     /**
      * Limit a stars query to the stars of the given user.
      *
-     * @param \Illuminate\Database\Eloquent\Builder|\Illuminate\Database\Eloquent\Relations\Relation $query
-     * @return \Illuminate\Database\Eloquent\Builder|\Illuminate\Database\Eloquent\Relations\Relation
+     * @param Builder|Relation $query
+     * @return Builder|Relation
      */
     protected function whereUser($query, ?Authenticatable $user)
     {

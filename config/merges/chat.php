@@ -24,6 +24,6 @@ return [
     */
     'max_pinned_messages' => (int) env('MODULAROUS_CHAT_MAX_PINNED_MESSAGES', 4),
 
-    //Pin Durations can be 24 hours, 7 days or 30 days.
+    // Pin Durations can be 24 hours, 7 days or 30 days.
     'pin_durations' => [24, 24 * 7, 24 * 30],
 ];

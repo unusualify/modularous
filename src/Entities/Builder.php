@@ -3,6 +3,7 @@
 namespace Unusualify\Modularous\Entities;
 
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model as LaravelModel;
 
 class Builder extends EloquentBuilder
@@ -11,8 +12,7 @@ class Builder extends EloquentBuilder
      * Hydrate the rows with deferred `retrieved` events, so `retrievedBatch{Trait}` hooks can
      * load what the per-model `retrieved` listeners need for the whole result set at once.
      *
-     * @param array $items
-     * @return \Illuminate\Database\Eloquent\Collection
+     * @return Collection
      */
     public function hydrate(array $items)
     {

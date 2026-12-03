@@ -9,6 +9,7 @@ use Modules\SystemNotification\Blueprint\MyNotification\Index\MyNotificationInde
 use Modules\SystemNotification\Blueprint\Notification\Form\NotificationFormInputs;
 use Modules\SystemNotification\Blueprint\Notification\Index\NotificationIndexColumns;
 use Modules\SystemNotification\Blueprint\Notification\Index\NotificationIndexOptions;
+use Modules\SystemNotification\Blueprint\Notification\Index\NotificationIndexWith;
 use Unusualify\Modularous\View\Component;
 
 return [
@@ -20,9 +21,9 @@ return [
     'routes' => [
         'notification' => [
             'index' => [
-                'options' => \Modules\SystemNotification\Blueprint\Notification\Index\NotificationIndexOptions::class,
-                'columns' => \Modules\SystemNotification\Blueprint\Notification\Index\NotificationIndexColumns::class,
-                'with' => \Modules\SystemNotification\Blueprint\Notification\Index\NotificationIndexWith::class,
+                'options' => NotificationIndexOptions::class,
+                'columns' => NotificationIndexColumns::class,
+                'with' => NotificationIndexWith::class,
             ],
             'form' => [
                 'inputs' => NotificationFormInputs::class,

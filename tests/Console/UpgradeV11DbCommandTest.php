@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Unusualify\Modularous\Tests\Console;
 
+use Illuminate\Console\OutputStyle;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Output\NullOutput;
 use Unusualify\Modularous\Console\Update\UpgradeV11DbCommand;
 use Unusualify\Modularous\Tests\TestCase;
 
@@ -58,9 +61,9 @@ class UpgradeV11DbCommandTest extends TestCase
     {
         $command = $this->app->make(UpgradeV11DbCommand::class);
         $command->setLaravel($this->app);
-        $command->setOutput(new \Illuminate\Console\OutputStyle(
-            new \Symfony\Component\Console\Input\ArrayInput([]),
-            new \Symfony\Component\Console\Output\NullOutput
+        $command->setOutput(new OutputStyle(
+            new ArrayInput([]),
+            new NullOutput
         ));
 
         $method = new \ReflectionMethod($command, 'fixPaymentParameters');

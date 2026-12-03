@@ -119,7 +119,7 @@ class ModuleServiceProvider extends ServiceProvider implements DeferrableProvide
             $this->app->make(ModulePresentationAssetLoaderInterface::class)->ensureLoaded();
         });
     }
-  
+
     /**
      * Deferred assets are only loaded by the Cms url-stale middleware, so without it
      * module views and translations would never be registered on front requests.

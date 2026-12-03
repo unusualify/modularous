@@ -116,35 +116,35 @@ return [
         ],
     ],
     'customRowComponent' => [
-        /**
-         * an object with the following properties:
-         * 'iteratorComponent' => 'configurable-card-iterator',
-         * 'col' => [
-         *     'cols' => 12,
-         * ]
-         *
-         * or
-         *
-         * an array of objects with the following properties:
-         * [
-         *     'name' => 'configurable-card-iterator',
-         *     'allowedRoles' => ['admin'],
-         *     'col' => [
-         *     'cols' => 12,
-         * ]
-         * ],
-         * [
-         *     'name' => 'configurable-card-iterator',
-         *     'allowedRoles' => ['manager'],
-         *     'col' => [
-         *     'cols' => 12,
-         * ],
-         *     // merged over the table attributes only when this entry is selected
-         *     'tableAttributes' => [
-         *         'transparentBody' => true,
-         *     ],
-         * ],
-         */
+    /**
+     * an object with the following properties:
+     * 'iteratorComponent' => 'configurable-card-iterator',
+     * 'col' => [
+     *     'cols' => 12,
+     * ]
+     *
+     * or
+     *
+     * an array of objects with the following properties:
+     * [
+     *     'name' => 'configurable-card-iterator',
+     *     'allowedRoles' => ['admin'],
+     *     'col' => [
+     *     'cols' => 12,
+     * ]
+     * ],
+     * [
+     *     'name' => 'configurable-card-iterator',
+     *     'allowedRoles' => ['manager'],
+     *     'col' => [
+     *     'cols' => 12,
+     * ],
+     *     // merged over the table attributes only when this entry is selected
+     *     'tableAttributes' => [
+     *         'transparentBody' => true,
+     *     ],
+     * ],
+     */
     ],
     'cellOptions' => [
         'maxChar' => 3,
@@ -174,5 +174,5 @@ return [
         'widthType' => 'md',
         'fullscreen' => false,
         'transition' => 'dialog-bottom-transition',
-    ]
+    ],
 ];

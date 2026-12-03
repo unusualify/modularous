@@ -11,6 +11,7 @@ use Modules\SystemPayment\Blueprint\Payment\Form\PaymentFormAppends;
 use Modules\SystemPayment\Blueprint\Payment\Form\PaymentFormInputs;
 use Modules\SystemPayment\Blueprint\Payment\Form\PaymentFormWith;
 use Modules\SystemPayment\Blueprint\Payment\Index\PaymentIndexAdvancedFilters;
+use Modules\SystemPayment\Blueprint\Payment\Index\PaymentIndexAppends;
 use Modules\SystemPayment\Blueprint\Payment\Index\PaymentIndexColumns;
 use Modules\SystemPayment\Blueprint\Payment\Index\PaymentIndexOptions;
 use Modules\SystemPayment\Blueprint\Payment\Index\PaymentIndexRowActions;
@@ -260,11 +261,11 @@ return [
         ],
         'payment' => [
             'index' => [
-                'columns' => \Modules\SystemPayment\Blueprint\Payment\Index\PaymentIndexColumns::class,
-                'options' => \Modules\SystemPayment\Blueprint\Payment\Index\PaymentIndexOptions::class,
-                'row_actions' => \Modules\SystemPayment\Blueprint\Payment\Index\PaymentIndexRowActions::class,
-                'advanced_filters' => \Modules\SystemPayment\Blueprint\Payment\Index\PaymentIndexAdvancedFilters::class,
-                'appends' => \Modules\SystemPayment\Blueprint\Payment\Index\PaymentIndexAppends::class,
+                'columns' => PaymentIndexColumns::class,
+                'options' => PaymentIndexOptions::class,
+                'row_actions' => PaymentIndexRowActions::class,
+                'advanced_filters' => PaymentIndexAdvancedFilters::class,
+                'appends' => PaymentIndexAppends::class,
             ],
             'form' => [
                 'inputs' => PaymentFormInputs::class,

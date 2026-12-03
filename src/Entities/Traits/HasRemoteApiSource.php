@@ -138,6 +138,7 @@ trait HasRemoteApiSource
     {
         if ($syncedAt === null) {
             $tooltip = e(__('messages.remote-api.last-sync.never'));
+
             return "<v-tooltip text=\"{$tooltip}\" location=\"top\">"
                 . modularous_chip(__('messages.remote-api.last-sync.never-label'), 'secondary', 'mdi-sync-off')
                 . '</v-tooltip>';
@@ -148,6 +149,7 @@ trait HasRemoteApiSource
             ->format('Y-m-d H:i');
 
         $tooltip = e(__('messages.remote-api.last-sync.synced', ['at' => $formatted]));
+
         return "<v-tooltip text=\"{$tooltip}\" location=\"top\">"
             . modularous_chip($formatted, 'success', 'mdi-sync')
             . '</v-tooltip>';

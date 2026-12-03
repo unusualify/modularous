@@ -4,6 +4,7 @@ namespace Unusualify\Modularous\Entities\Scopes;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Unusualify\Modularous\Entities\Traits\HasCreator;
 
@@ -37,7 +38,7 @@ trait ChatMessageScopes
     {
         $user ??= Auth::user();
 
-        if (! $user instanceof \Illuminate\Database\Eloquent\Model) {
+        if (! $user instanceof Model) {
             return $query->whereRaw('1 = 0');
         }
 
@@ -54,7 +55,7 @@ trait ChatMessageScopes
     {
         $user ??= Auth::user();
 
-        if (! $user instanceof \Illuminate\Database\Eloquent\Model) {
+        if (! $user instanceof Model) {
             return $query;
         }
 

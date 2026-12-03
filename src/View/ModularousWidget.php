@@ -29,7 +29,7 @@ class ModularousWidget extends Component
         'widgetTag' => 'v-col',
         'widgetCol' => [
             'cols' => 12,
-        ],  
+        ],
         'widgetAttributes' => [
             'class' => '',
         ],
@@ -73,8 +73,8 @@ class ModularousWidget extends Component
      * @var bool
      */
     public $widgetAutoHeight = false;
-  
-     /**
+
+    /**
      * Vue directives on the wrapper column (e.g. v-scrollable)
      *
      * @var array
@@ -175,10 +175,10 @@ class ModularousWidget extends Component
     public function setWidgetAutoHeight(bool $widgetAutoHeight = true)
     {
         $this->widgetAutoHeight = $widgetAutoHeight;
-      
-         return $this; 
+
+        return $this;
     }
-  
+
     public function setWidgetDirectives(array $widgetDirectives)
     {
         $this->widgetDirectives = $widgetDirectives;

@@ -7,8 +7,8 @@ namespace Unusualify\Modularous\Tests\Http\Requests;
 use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Routing\Route;
 use Illuminate\Validation\ValidationException;
-use Unusualify\Modularous\Services\MessageStage;
 use Unusualify\Modularous\Http\Requests\Request;
+use Unusualify\Modularous\Services\MessageStage;
 use Unusualify\Modularous\Tests\TestCase;
 
 class ModularousRequestCoverageTest extends TestCase
@@ -19,7 +19,7 @@ class ModularousRequestCoverageTest extends TestCase
 
         if (! class_exists(MessageStage::class)) {
             class_alias(
-                \Unusualify\Modularous\Services\MessageStage::class,
+                MessageStage::class,
                 MessageStage::class
             );
         }

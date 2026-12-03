@@ -272,7 +272,7 @@ class ProfileController extends BaseController
                             'actionUrl' => $lockCompanyEdit ? null : route(Route::hasAdmin('profile.company')),
                         ]),
                 ],
-                ];
+            ];
         }
 
         $elements = [

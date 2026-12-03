@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Modules\SystemUser\Repositories\UserRepository;
+use Spatie\Permission\Guard;
+use Spatie\Permission\PermissionRegistrar;
 use Unusualify\Modularous\Facades\Modularous;
 use Unusualify\Modularous\Facades\Navigation;
 
@@ -217,7 +219,7 @@ if (! function_exists('get_modularous_gate_abilities')) {
      */
     function get_modularous_gate_abilities($user): array
     {
-        $permissionNames = app(\Spatie\Permission\PermissionRegistrar::class)
+        $permissionNames = app(PermissionRegistrar::class)
             ->getPermissions()
             ->pluck('name')
             ->unique()
@@ -234,7 +236,7 @@ if (! function_exists('get_modularous_gate_abilities')) {
         }
 
         $isSuperAdmin = (bool) ($user->is_superadmin ?? false);
-        $guardName = \Spatie\Permission\Guard::getDefaultName($user);
+        $guardName = Guard::getDefaultName($user);
 
         $grantedPermissions = $user->getAllPermissions()
             ->where('guard_name', $guardName)
