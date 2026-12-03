@@ -1217,6 +1217,53 @@ class AssignableTest extends ModelTestCase
         $this->assertEquals($this->model->id, $modelsForEditorRole->first()->id);
     }
 
+    public function test_last_status_assignment_rejects_non_whitelisted_date_column()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        // A client-controlled column name must never reach the SQL string
+        TestAssignableModel::lastStatusAssignment(AssignmentStatus::PENDING, "due_at' OR '1'='1", ['2000-01-01', '2100-01-01'])->get();
+    }
+
+    public function test_last_status_assignment_rejects_unparseable_date_value()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        TestAssignableModel::lastStatusAssignment(AssignmentStatus::PENDING, 'due_at', ['not-a-date', '2100-01-01'])->get();
+    }
+
+    public function test_last_status_assignment_filters_by_bound_date_range_on_whitelisted_column()
+    {
+        $assignee = User::create(['name' => 'Assignee', 'email' => 'assignee-range@example.com', 'published' => true]);
+        $assigner = User::create(['name' => 'Assigner', 'email' => 'assigner-range@example.com', 'published' => true]);
+
+        $this->model->assignments()->create([
+            'assignee_id' => $assignee->id,
+            'assignee_type' => get_class($assignee),
+            'assigner_id' => $assigner->id,
+            'assigner_type' => get_class($assigner),
+            'description' => 'Due next week',
+            'status' => AssignmentStatus::PENDING,
+            'due_at' => now()->addDays(7),
+        ]);
+
+        $inRange = TestAssignableModel::lastStatusAssignment(
+            AssignmentStatus::PENDING,
+            'due_at',
+            [now()->subDay()->toDateString(), now()->addDays(10)->toDateString()]
+        )->get();
+
+        $outOfRange = TestAssignableModel::lastStatusAssignment(
+            AssignmentStatus::PENDING,
+            'due_at',
+            [now()->subDays(30)->toDateString(), now()->subDays(20)->toDateString()]
+        )->get();
+
+        $this->assertCount(1, $inRange);
+        $this->assertEquals($this->model->id, $inRange->first()->id);
+        $this->assertCount(0, $outOfRange);
+    }
+
     protected function tearDown(): void
     {
         Schema::dropIfExists('test_assignable_models');

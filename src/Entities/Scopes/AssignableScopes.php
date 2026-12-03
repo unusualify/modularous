@@ -131,39 +131,16 @@ trait AssignableScopes
         $userTimezone = session('modularous_timezone') ?? session('timezone') ?? 'Europe/London';
 
         return $query->whereExists(function ($subQuery) use ($assignmentTable, $modelTable, $modelClass, $status, $dateColumn, $dateRange, $userTimezone) {
-            // Create a SQL string for the subquery
-            $latestAssignmentSql = \DB::table($assignmentTable)
-                ->select(\DB::raw('MAX(created_at)'))
-                ->whereColumn("{$assignmentTable}.assignable_id", "{$modelTable}.id")
-                ->where("{$assignmentTable}.assignable_type", $modelClass)
-                ->toSql();
+            // The date column name is part of the SQL, so it is whitelisted; the dates are bound parameters.
+            $dateConstraint = $this->resolveLastAssignmentDateConstraint($dateColumn, $dateRange, $userTimezone);
 
-            if ($dateColumn && $dateRange) {
+            $latestSql = "SELECT MAX(latest.created_at) FROM {$assignmentTable} AS latest"
+                . " WHERE latest.assignable_id = {$modelTable}.id AND latest.assignable_type = ?";
+            $bindings = [$modelClass];
 
-                if (is_array($dateRange) && count($dateRange) > 0) {
-                    if (count($dateRange) == 1) {
-                        $startDate = array_shift($dateRange);
-                        $latestAssignmentSql .= " AND {$assignmentTable}.{$dateColumn} >= '{$startDate}'";
-                    } elseif (count($dateRange) == 2) {
-                        $startDate = array_shift($dateRange);
-                        $endDate = array_pop($dateRange);
-                        $latestAssignmentSql .= " AND {$assignmentTable}.{$dateColumn} BETWEEN '{$startDate}' AND '{$endDate}'";
-                    }
-                } elseif (is_string($dateRange) && $dateRange == 'today') {
-                    // Get user's local start and end of day, then convert to UTC for database comparison
-                    $startDate = now($userTimezone)->startOfDay()->utc()->format('Y-m-d H:i:s');
-                    $endDate = now($userTimezone)->endOfDay()->utc()->format('Y-m-d H:i:s');
-
-                    $latestAssignmentSql .= " AND {$assignmentTable}.{$dateColumn} BETWEEN '{$startDate}' AND '{$endDate}'";
-                } elseif (is_string($dateRange) && $dateRange == 'this_week') {
-                    $startDate = now($userTimezone)->startOfWeek()->utc()->format('Y-m-d H:i:s');
-                    $endDate = now($userTimezone)->endOfWeek()->utc()->format('Y-m-d H:i:s');
-                    $latestAssignmentSql .= " AND {$assignmentTable}.{$dateColumn} BETWEEN '{$startDate}' AND '{$endDate}'";
-                } elseif (is_string($dateRange) && $dateRange == 'this_month') {
-                    $startDate = now($userTimezone)->startOfMonth()->utc()->format('Y-m-d H:i:s');
-                    $endDate = now($userTimezone)->endOfMonth()->utc()->format('Y-m-d H:i:s');
-                    $latestAssignmentSql .= " AND {$assignmentTable}.{$dateColumn} BETWEEN '{$startDate}' AND '{$endDate}'";
-                }
+            if ($dateConstraint) {
+                $latestSql .= " AND {$dateConstraint['sql']}";
+                $bindings = [...$bindings, ...$dateConstraint['bindings']];
             }
 
             $subQuery->select(\DB::raw(1))
@@ -171,8 +148,98 @@ trait AssignableScopes
                 ->whereColumn("{$assignmentTable}.assignable_id", "{$modelTable}.id")
                 ->where("{$assignmentTable}.assignable_type", $modelClass)
                 ->where("{$assignmentTable}.status", $status)
-                ->whereRaw("{$assignmentTable}.created_at = ({$latestAssignmentSql})", [$modelClass]);
+                ->whereRaw("{$assignmentTable}.created_at = ({$latestSql})", $bindings);
         });
+    }
+
+    /**
+     * Columns allowed as the date filter of scopeLastStatusAssignment.
+     *
+     * @return string[]
+     */
+    protected function assignmentDateColumns(): array
+    {
+        return ['created_at', 'updated_at', 'due_at'];
+    }
+
+    /**
+     * Turn the date filter of scopeLastStatusAssignment into a parameterized SQL fragment on the `latest` alias.
+     *
+     * @param  mixed  $dateRange  [start], [start, end], 'today', 'this_week' or 'this_month'
+     * @return array{sql: string, bindings: array<int, string>}|null
+     *
+     * @throws \InvalidArgumentException when the column is not whitelisted or a date is not parseable
+     */
+    protected function resolveLastAssignmentDateConstraint($dateColumn, $dateRange, string $userTimezone): ?array
+    {
+        if (! $dateColumn || ! $dateRange) {
+            return null;
+        }
+
+        if (! is_string($dateColumn) || ! in_array($dateColumn, $this->assignmentDateColumns(), true)) {
+            throw new \InvalidArgumentException('Invalid assignment date column.');
+        }
+
+        $column = "latest.{$dateColumn}";
+
+        if (is_array($dateRange)) {
+            $dates = array_values($dateRange);
+
+            if (count($dates) === 1) {
+                return [
+                    'sql' => "{$column} >= ?",
+                    'bindings' => [$this->normalizeAssignmentDate($dates[0])],
+                ];
+            }
+
+            if (count($dates) === 2) {
+                return [
+                    'sql' => "{$column} BETWEEN ? AND ?",
+                    'bindings' => [$this->normalizeAssignmentDate($dates[0]), $this->normalizeAssignmentDate($dates[1])],
+                ];
+            }
+
+            return null;
+        }
+
+        if (! is_string($dateRange)) {
+            return null;
+        }
+
+        // Local day/week/month boundaries of the user, converted to UTC for the database comparison
+        $now = now($userTimezone);
+
+        [$start, $end] = match ($dateRange) {
+            'today' => [$now->copy()->startOfDay(), $now->copy()->endOfDay()],
+            'this_week' => [$now->copy()->startOfWeek(), $now->copy()->endOfWeek()],
+            'this_month' => [$now->copy()->startOfMonth(), $now->copy()->endOfMonth()],
+            default => [null, null],
+        };
+
+        if (! $start || ! $end) {
+            return null;
+        }
+
+        return [
+            'sql' => "{$column} BETWEEN ? AND ?",
+            'bindings' => [$start->utc()->format('Y-m-d H:i:s'), $end->utc()->format('Y-m-d H:i:s')],
+        ];
+    }
+
+    /**
+     * @throws \InvalidArgumentException
+     */
+    protected function normalizeAssignmentDate(mixed $value): string
+    {
+        if (! is_string($value) || trim($value) === '') {
+            throw new \InvalidArgumentException('Invalid assignment date value.');
+        }
+
+        try {
+            return \Carbon\Carbon::parse($value)->format('Y-m-d H:i:s');
+        } catch (\Throwable $e) {
+            throw new \InvalidArgumentException('Invalid assignment date value.', previous: $e);
+        }
     }
 
     /**
