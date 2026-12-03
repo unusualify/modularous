@@ -101,7 +101,7 @@
             <!-- table title -->
             <div
               :class="[
-                controlsPosition === 'bottom' || $vuetify.display.smAndDown ? '' : 'flex-lg-1-1-100 h-100 d-flex flex-column',
+                controlsPosition === 'bottom' || $vuetify.display.smAndDown ? '' : 'h-100 d-flex flex-column',
               ]"
               style="min-width: 33%;"
             >
@@ -126,7 +126,7 @@
                 key='table-controls'
                 :class="[
                   'ue-table__controls d-flex ga-2 align-md-center',
-                  controlsPosition === 'bottom' || $vuetify.display.smAndDown ? 'mb-2' : 'flex-1-1-100 justify-end',
+                  controlsPosition === 'bottom' || $vuetify.display.smAndDown ? 'mb-2' : 'ue-table__controls--inline justify-end',
                   $vuetify.display.smAndDown ? 'flex-column' : '',
                 ]"
               >
@@ -184,7 +184,7 @@
                   <!-- <v-spacer v-if="$vuetify.display.mdAndUp && !(!hideSearchField && hasSearchableHeader)"></v-spacer> -->
 
                   <TableActions
-                    :class="$vuetify.display.mdAndUp ? 'flex-grow-0 flex-shrink-0' : ''"
+                    :class="$vuetify.display.mdAndUp ? 'flex-grow-0 ue-table__actions' : ''"
                     :actions="actions"
                     @action-complete="handleFormActionComplete"
                     @update:loading="setActionsLoading"
@@ -1349,6 +1349,18 @@ export default {
 
       > table > thead > tr > th
         text-transform: uppercase
+
+  // Inline controls (titlePlacement top, lg+): the title keeps its content width and the controls take
+  // the rest of the row. Overflowing controls wrap to a lower line inside their own box instead of
+  // spilling left over the title (justify-end would otherwise push the overflow under the title).
+  .ue-table__controls--inline
+    flex: 1 1 0
+    min-width: 0
+    flex-wrap: wrap
+
+    // Action wrapper is flattened so its buttons become items of the same wrap line (not one block).
+    > .ue-table__actions
+      display: contents
 
   .ue-datatable__container
     width: 100%
