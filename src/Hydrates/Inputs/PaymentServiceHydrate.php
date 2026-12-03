@@ -2,6 +2,7 @@
 
 namespace Unusualify\Modularous\Hydrates\Inputs;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Route;
@@ -124,9 +125,7 @@ class PaymentServiceHydrate extends InputHydrate
     protected function getSupportedCurrencies(bool $useCountryBasedVatRates)
     {
         if (! $useCountryBasedVatRates) {
-            return PaymentCurrency::whereHas('paymentServices')
-                ->orWhereHas('paymentService')
-                ->with('paymentServices', 'paymentService')
+            return $this->publishedPaymentCurrencyQuery()
                 ->get()
                 ->each(function ($item) {
                     $item->append('has_built_in_form');
@@ -136,16 +135,15 @@ class PaymentServiceHydrate extends InputHydrate
         $userPaymentCountryCurrencies = get_user_payment_country_currencies();
 
         $userPaymentCountryCurrencies = $userPaymentCountryCurrencies->filter(function ($item) {
-            return $item->paymentServices()->exists() || $item->paymentService()->exists();
+            return $item->paymentServices()->published()->exists()
+                || $item->paymentService()->published()->isInternal()->exists();
         })->each(function ($item) {
-            $item->load('paymentServices', 'paymentService');
+            $item->load($this->publishedPaymentServiceRelations());
         });
 
         // $defaultPaymentCurrencies = PaymentCurrency::whereNotIn('id', $userPaymentCountryCurrencies->pluck('id'))->get();
-        $query = PaymentCurrency::whereHas('paymentServices')
-            ->orWhereHas('paymentService')
-            ->whereNotIn('id', $userPaymentCountryCurrencies->pluck('id'))
-            ->with('paymentServices', 'paymentService');
+        $query = $this->publishedPaymentCurrencyQuery()
+            ->whereNotIn('id', $userPaymentCountryCurrencies->pluck('id'));
 
         if (Auth::guard('modularous')->check() && ($user = Auth::guard('modularous')->user()) && $user->is_client && ($user->validCompany)) {
             if ($user->company->isCorporateCompany) {
@@ -154,9 +152,7 @@ class PaymentServiceHydrate extends InputHydrate
                 $query = $query->defaultPersonalPaymentCurrency();
             }
         } else {
-            $query = PaymentCurrency::whereHas('paymentServices')
-                ->orWhereHas('paymentService')
-                ->with('paymentServices', 'paymentService');
+            $query = $this->publishedPaymentCurrencyQuery();
         }
 
         $defaultPaymentCurrencies = $query->get();
@@ -167,6 +163,29 @@ class PaymentServiceHydrate extends InputHydrate
 
             return $item;
         });
+    }
+
+    /**
+     * Currencies that have at least one published external service or a published
+     * internal (credit card) service. Only published services are eager loaded, so an
+     * unpublished credit card never reaches the frontend as `payment_service`.
+     */
+    protected function publishedPaymentCurrencyQuery(): Builder
+    {
+        return PaymentCurrency::query()
+            ->where(function ($query) {
+                $query->whereHas('paymentServices', fn ($q) => $q->published())
+                    ->orWhereHas('paymentService', fn ($q) => $q->published()->isInternal());
+            })
+            ->with($this->publishedPaymentServiceRelations());
+    }
+
+    protected function publishedPaymentServiceRelations(): array
+    {
+        return [
+            'paymentServices' => fn ($q) => $q->published(),
+            'paymentService' => fn ($q) => $q->published()->isInternal(),
+        ];
     }
 
     protected function getCurrencyCardTypes(): array

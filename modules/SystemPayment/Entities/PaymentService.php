@@ -124,7 +124,9 @@ class PaymentService extends Model
                                 throw $e;
                             }
                         } catch (\Throwable $th) {
-                            dd($paymentGateway, $serviceClass, $this, $th);
+                            report($th);
+
+                            $serviceClass = null;
                         }
                     }
                 }

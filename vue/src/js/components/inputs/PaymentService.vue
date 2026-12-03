@@ -312,7 +312,12 @@ export default {
       props.supportedCurrencies.find(curr => curr.id === currencyModel.value) ?? null
     );
 
-    const creditCardService = computed(() => selectedCurrency.value?.payment_service ?? null);
+    // Credit card is only offered when the internal service is published for this currency.
+    const creditCardService = computed(() =>
+      selectedCurrency.value?.has_credit_card_payment_service
+        ? selectedCurrency.value.payment_service ?? null
+        : null
+    );
 
     const currencyHasCreditCardService = computed(() => !!creditCardService.value);
 
@@ -399,7 +404,9 @@ export default {
 
       if (methodValue == null || methodValue === '') return null;
 
-      return items.find(service => service[props.itemValue] === methodValue) || selectedCurrency.value.payment_service || null;
+      if (methodValue === localDefaultPaymentMethod.value) return creditCardService.value;
+
+      return items.find(service => service[props.itemValue] === methodValue) || null;
     });
 
     const transferFormModel = ref({
