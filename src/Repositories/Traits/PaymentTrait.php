@@ -304,6 +304,7 @@ trait PaymentTrait
                 // 'formTitle' => __('Complete Payment'),
                 'formAttributes' => [
                     'hasSubmit' => false,
+                    'useAction' => true,
                     'hasDivider' => false,
                     'refreshOnSaved' => true,
                     'async' => false,
