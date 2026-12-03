@@ -2,6 +2,10 @@
 
 All notable changes to `modularous` will be documented in this file
 
+## v12.12.1 - 2026-12-03
+
+* fix(FeatureNotification): enhance editOnModal logic to prioritize mod… by @celikerde in https://github.com/unusualify/modularous/pull/453
+
 ## v12.12.0 - 2026-12-03
 
 ### :rocket: Features
