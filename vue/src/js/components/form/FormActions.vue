@@ -57,7 +57,7 @@
                 :modelValue="createModel(action.schema, action)"
                 :title="action.formTitle ?? null"
                 :schema="action.schema"
-                :action-url="action?.formAttributes?.hasSubmit ?? true ? action.endpoint.replace(':id', modelValue.id) : null"
+                :action-url="action?.formAttributes?.useAction ?? action?.formAttributes?.hasSubmit ?? true ? action.endpoint.replace(':id', modelValue.id) : null"
                 :valid="valids[key]"
                 :is-editing="action.isEditing ?? isEditing"
 
