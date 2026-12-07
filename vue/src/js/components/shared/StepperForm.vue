@@ -116,7 +116,7 @@
                   </template>
                   <template v-slot:total.label>
                     <slot name='summary.final.total.label'>
-                      {{ $t('Total').toUpperCase() }}
+                      <span class="text-uppercase">{{ $t('Total') }}</span>
                     </slot>
                   </template>
                   <template v-slot:total>

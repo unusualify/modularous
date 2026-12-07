@@ -1,6 +1,6 @@
 <template>
   <div class="ue-stepper-final-summary">
-    <div class="ue-stepper-final-summary__title">{{ $t('Your Order').toUpperCase() }}</div>
+    <div class="ue-stepper-final-summary__title text-uppercase">{{ $t('Your Order') }}</div>
 
     <!-- Summary sections -->
     <slot name="body">
@@ -14,7 +14,7 @@
   <div class="d-flex align-center justify-space-between ga-4 text-white">
     <div class="ue-stepper-final-summary__total-label">
       <slot name="total.label">
-        {{ $t('Total').toUpperCase() }}
+        <span class="text-uppercase">{{ $t('Total') }}</span>
       </slot>
     </div>
     <div class="ue-stepper-final-summary__total">
@@ -31,7 +31,7 @@
 
   <!-- Complete button -->
   <v-btn
-    class="v-stepper-form__nextButton ue-stepper-final-summary__button"
+    class="v-stepper-form__nextButton ue-stepper-final-summary__button text-uppercase"
     block
     size="x-large"
     rounded="pill"
@@ -41,7 +41,7 @@
     :loading="loading"
     @click="$emit('complete')"
   >
-    {{ $t('Complete Request').toUpperCase() }}
+    {{ $t('Complete Request') }}
   </v-btn>
 </template>
 
