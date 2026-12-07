@@ -3,6 +3,7 @@
 namespace Unusualify\Modularous\Http\Controllers\Traits;
 
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
 
@@ -112,8 +113,15 @@ trait ManageScopes
         $registeredScopes = array_key_exists('status', $requestFilters) ? $this->registeredStatusScopes() : [];
 
         if (array_key_exists('status', $requestFilters) && is_string($requestFilters['status']) && array_key_exists($requestFilters['status'], $registeredScopes)) {
-            foreach ($registeredScopes[$requestFilters['status']] as $scopeName) {
-                $scope[$scopeName] = true;
+            $definition = $registeredScopes[$requestFilters['status']];
+
+            if ($this->isRegisteredFilterAllowed($definition['allowedRoles'] ?? null)) {
+                foreach ($definition['scopes'] as $scopeName) {
+                    $scope[$scopeName] = true;
+                }
+            } else {
+                // Denied: match no rows instead of silently falling back to the unfiltered list.
+                $scope['id'] = [];
             }
 
             unset($requestFilters['status']);
@@ -291,10 +299,10 @@ trait ManageScopes
     }
 
     /**
-     * Status slug => scope names registered by the repository traits.
+     * Status slug => ['scopes' => string[], 'allowedRoles' => string[]|null] registered by the repository traits.
      * Empty when the controller has no repository, leaving the status switch as the only resolver.
      *
-     * @return array<string, array<int, string>>
+     * @return array<string, array{scopes: array<int, string>, allowedRoles?: array<int, string>|null}>
      */
     protected function registeredStatusScopes(): array
     {
@@ -303,6 +311,30 @@ trait ManageScopes
         }
 
         return $this->repository->getFilterScopeMap();
+    }
+
+    /**
+     * Same role check the table counts use (Allowable::isAllowedItem), so a tab is listed only when its count is shown.
+     *
+     * @param  array<int, string>|null  $allowedRoles  null means no role restriction
+     */
+    protected function isRegisteredFilterAllowed(?array $allowedRoles): bool
+    {
+        if ($allowedRoles === null) {
+            return true;
+        }
+
+        if (method_exists($this, 'isAllowedItem')) {
+            return (bool) $this->isAllowedItem(
+                item: ['allowedRoles' => $allowedRoles],
+                searchKey: 'allowedRoles',
+                disallowIfUnauthenticated: true
+            );
+        }
+
+        $user = Auth::user();
+
+        return $user !== null && method_exists($user, 'hasRole') && $user->hasRole($allowedRoles);
     }
 
     /**

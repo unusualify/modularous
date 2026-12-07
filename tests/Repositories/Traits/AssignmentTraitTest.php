@@ -26,15 +26,17 @@ class AssignmentTraitTest extends RepositoryTestCase
 
     public function test_assignment_filter_scope_map_is_pinned(): void
     {
+        $roles = ['superadmin', 'admin', 'manager'];
+
         $this->assertSame([
-            'my-assignments' => ['isActiveAssignee'],
-            'your-role-assignments' => ['isActiveAssigneeForYourRole'],
-            'completed-assignments' => ['completedAssignments'],
-            'pending-assignments' => ['pendingAssignments'],
-            'your-completed-assignments' => ['yourCompletedAssignments'],
-            'team-completed-assignments' => ['teamCompletedAssignments'],
-            'your-pending-assignments' => ['yourPendingAssignments'],
-            'team-pending-assignments' => ['teamPendingAssignments'],
+            'my-assignments' => ['scopes' => ['isActiveAssignee']],
+            'your-role-assignments' => ['scopes' => ['isActiveAssigneeForYourRole']],
+            'completed-assignments' => ['scopes' => ['completedAssignments'], 'allowedRoles' => $roles],
+            'pending-assignments' => ['scopes' => ['pendingAssignments'], 'allowedRoles' => $roles],
+            'your-completed-assignments' => ['scopes' => ['yourCompletedAssignments']],
+            'team-completed-assignments' => ['scopes' => ['teamCompletedAssignments']],
+            'your-pending-assignments' => ['scopes' => ['yourPendingAssignments']],
+            'team-pending-assignments' => ['scopes' => ['teamPendingAssignments']],
         ], $this->repository->getFilterScopeMapAssignmentTrait());
     }
 
@@ -42,8 +44,8 @@ class AssignmentTraitTest extends RepositoryTestCase
     {
         $map = $this->repository->getFilterScopeMap();
 
-        $this->assertSame(['isActiveAssignee'], $map['my-assignments']);
-        $this->assertSame(['teamPendingAssignments'], $map['team-pending-assignments']);
+        $this->assertSame(['scopes' => ['isActiveAssignee']], $map['my-assignments']);
+        $this->assertSame(['scopes' => ['teamPendingAssignments']], $map['team-pending-assignments']);
     }
 
     public function test_assignment_filter_definitions_declare_scopes_matching_params()

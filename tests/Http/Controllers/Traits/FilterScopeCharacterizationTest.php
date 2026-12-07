@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace Unusualify\Modularous\Tests\Http\Controllers\Traits;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Unusualify\Modularous\Entities\User;
 use Unusualify\Modularous\Tests\Http\Controllers\ControllerUsingManageScopes;
 use Unusualify\Modularous\Tests\TestCase;
 
@@ -25,6 +28,13 @@ class FilterScopeCharacterizationTest extends TestCase
         parent::setUp();
 
         $this->controller = new ControllerUsingManageScopes;
+    }
+
+    protected function tearDown(): void
+    {
+        Mockery::close();
+
+        parent::tearDown();
     }
 
     private function scopeFor(string $status, array $prepend = []): array
@@ -136,18 +146,19 @@ class FilterScopeCharacterizationTest extends TestCase
      */
     public function test_registry_and_switch_agree_for_mapped_slugs(): void
     {
+        // Ungated entries: the role gate is covered by its own tests below.
         $map = [
-            'my-assignments' => ['isActiveAssignee'],
-            'your-role-assignments' => ['isActiveAssigneeForYourRole'],
-            'completed-assignments' => ['completedAssignments'],
-            'pending-assignments' => ['pendingAssignments'],
-            'your-completed-assignments' => ['yourCompletedAssignments'],
-            'team-completed-assignments' => ['teamCompletedAssignments'],
-            'your-pending-assignments' => ['yourPendingAssignments'],
-            'team-pending-assignments' => ['teamPendingAssignments'],
-            'authorized' => ['hasAnyAuthorization'],
-            'unauthorized' => ['unauthorized'],
-            'your-authorizations' => ['isAuthorizedToYou'],
+            'my-assignments' => ['scopes' => ['isActiveAssignee']],
+            'your-role-assignments' => ['scopes' => ['isActiveAssigneeForYourRole']],
+            'completed-assignments' => ['scopes' => ['completedAssignments']],
+            'pending-assignments' => ['scopes' => ['pendingAssignments']],
+            'your-completed-assignments' => ['scopes' => ['yourCompletedAssignments']],
+            'team-completed-assignments' => ['scopes' => ['teamCompletedAssignments']],
+            'your-pending-assignments' => ['scopes' => ['yourPendingAssignments']],
+            'team-pending-assignments' => ['scopes' => ['teamPendingAssignments']],
+            'authorized' => ['scopes' => ['hasAnyAuthorization']],
+            'unauthorized' => ['scopes' => ['unauthorized']],
+            'your-authorizations' => ['scopes' => ['isAuthorizedToYou']],
         ];
 
         foreach (array_keys($map) as $slug) {
@@ -163,7 +174,7 @@ class FilterScopeCharacterizationTest extends TestCase
 
     public function test_registry_resolves_composite_slug_to_multiple_scopes(): void
     {
-        $this->controllerWithRegistry(['team-open' => ['teamPendingAssignments', 'isAuthorizedToYou']]);
+        $this->controllerWithRegistry(['team-open' => ['scopes' => ['teamPendingAssignments', 'isAuthorizedToYou']]]);
 
         $this->assertSame(
             ['teamPendingAssignments' => true, 'isAuthorizedToYou' => true],
@@ -171,17 +182,40 @@ class FilterScopeCharacterizationTest extends TestCase
         );
     }
 
+    public function test_registry_denies_gated_slug_when_user_lacks_the_role(): void
+    {
+        $this->controllerWithRegistry([
+            'completed-assignments' => ['scopes' => ['completedAssignments'], 'allowedRoles' => ['manager']],
+        ]);
+
+        // No authenticated user: the filter must match no rows, not the unfiltered list.
+        $this->assertSame(['id' => []], $this->scopeFor('completed-assignments'));
+    }
+
+    public function test_registry_applies_gated_slug_when_user_has_the_role(): void
+    {
+        $user = Mockery::mock(User::class);
+        $user->shouldReceive('hasRole')->andReturn(true);
+        Auth::setUser($user);
+
+        $this->controllerWithRegistry([
+            'completed-assignments' => ['scopes' => ['completedAssignments'], 'allowedRoles' => ['manager']],
+        ]);
+
+        $this->assertSame(['completedAssignments' => true], $this->scopeFor('completed-assignments'));
+    }
+
     public function test_registry_does_not_claim_stateable_slugs(): void
     {
-        $this->controllerWithRegistry(['my-assignments' => ['isActiveAssignee']]);
+        $this->controllerWithRegistry(['my-assignments' => ['scopes' => ['isActiveAssignee']]]);
 
         $this->assertSame(['isStateable' => 'in-review'], $this->scopeFor('isStateableInReview'));
     }
 
     /**
-     * CURRENT behavior: filterScope() does not check allowedRoles for assignment slugs.
-     * Role gating only happens when counts are rendered (AssignmentTrait::getTableFiltersAssignmentTrait).
-     * This test pins the current (ungated) output on purpose; flip it when the refactor adds the gate.
+     * CURRENT behavior of the status switch, which only runs when no registry is available (no repository).
+     * The switch does not check allowedRoles. With a repository, completed-assignments is resolved by the
+     * registry and gated (see test_registry_denies_gated_slug_when_user_lacks_the_role).
      */
     public function test_completed_assignments_slug_is_not_role_gated_in_filter_scope_today(): void
     {

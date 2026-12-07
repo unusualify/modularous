@@ -28,9 +28,9 @@ class AuthorizableTraitTest extends RepositoryTestCase
     public function test_authorizable_filter_scope_map_is_pinned(): void
     {
         $this->assertSame([
-            'authorized' => ['hasAnyAuthorization'],
-            'unauthorized' => ['unauthorized'],
-            'your-authorizations' => ['isAuthorizedToYou'],
+            'authorized' => ['scopes' => ['hasAnyAuthorization']],
+            'unauthorized' => ['scopes' => ['unauthorized']],
+            'your-authorizations' => ['scopes' => ['isAuthorizedToYou']],
         ], $this->repository->getFilterScopeMapAuthorizableTrait());
     }
 

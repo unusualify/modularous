@@ -27,16 +27,16 @@ trait AuthorizableTrait
     }
 
     /**
-     * Status slug => scope names for the authorization filters (no database access).
+     * Status slug => scopes for the authorization filters (no database access, no role gate).
      *
-     * @return array<string, array<int, string>>
+     * @return array<string, array{scopes: array<int, string>, allowedRoles?: array<int, string>|null}>
      */
     public function getFilterScopeMapAuthorizableTrait(): array
     {
         return [
-            'authorized' => ['hasAnyAuthorization'],
-            'unauthorized' => ['unauthorized'],
-            'your-authorizations' => ['isAuthorizedToYou'],
+            'authorized' => ['scopes' => ['hasAnyAuthorization']],
+            'unauthorized' => ['scopes' => ['unauthorized']],
+            'your-authorizations' => ['scopes' => ['isAuthorizedToYou']],
         ];
     }
 

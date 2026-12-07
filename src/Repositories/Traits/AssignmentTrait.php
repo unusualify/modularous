@@ -66,21 +66,24 @@ trait AssignmentTrait
     }
 
     /**
-     * Status slug => scope names for the assignment filters (no role gating, no database access).
+     * Status slug => scopes and role gate for the assignment filters (no database access).
+     * Completed/pending tabs are restricted to the same roles the table counts check.
      *
-     * @return array<string, array<int, string>>
+     * @return array<string, array{scopes: array<int, string>, allowedRoles?: array<int, string>|null}>
      */
     public function getFilterScopeMapAssignmentTrait(): array
     {
+        $totalDataRoles = ['superadmin', 'admin', 'manager'];
+
         return [
-            'my-assignments' => ['isActiveAssignee'],
-            'your-role-assignments' => ['isActiveAssigneeForYourRole'],
-            'completed-assignments' => ['completedAssignments'],
-            'pending-assignments' => ['pendingAssignments'],
-            'your-completed-assignments' => ['yourCompletedAssignments'],
-            'team-completed-assignments' => ['teamCompletedAssignments'],
-            'your-pending-assignments' => ['yourPendingAssignments'],
-            'team-pending-assignments' => ['teamPendingAssignments'],
+            'my-assignments' => ['scopes' => ['isActiveAssignee']],
+            'your-role-assignments' => ['scopes' => ['isActiveAssigneeForYourRole']],
+            'completed-assignments' => ['scopes' => ['completedAssignments'], 'allowedRoles' => $totalDataRoles],
+            'pending-assignments' => ['scopes' => ['pendingAssignments'], 'allowedRoles' => $totalDataRoles],
+            'your-completed-assignments' => ['scopes' => ['yourCompletedAssignments']],
+            'team-completed-assignments' => ['scopes' => ['teamCompletedAssignments']],
+            'your-pending-assignments' => ['scopes' => ['yourPendingAssignments']],
+            'team-pending-assignments' => ['scopes' => ['teamPendingAssignments']],
         ];
     }
 
