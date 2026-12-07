@@ -267,7 +267,12 @@ trait Chatable
 
     public function handleChatableNotification(): void
     {
-        $latestChatMessage = $this->latestChatMessage()->first();
+        // "latest" is picked by id (insert order), not by created_at: created_at can be
+        // wrong on some rows, and a wrong created_at would hide the real latest message.
+        // qualified: chatMessages() joins the chats table, which also has an id column
+        $latestChatMessage = $this->chatMessages()
+            ->orderByDesc((new ChatMessage)->qualifyColumn('id'))
+            ->first();
 
         if ($latestChatMessage
             && $this->shouldSendChatableNotification($latestChatMessage)

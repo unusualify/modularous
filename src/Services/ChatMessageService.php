@@ -108,6 +108,30 @@ class ChatMessageService
     }
 
     /**
+     * Ensure the user can access the chatable the message belongs to.
+     *
+     * Uses the same creation-access rule as the chatable's own records, so only
+     * users who can see the chatable may change the flags of its messages.
+     *
+     * @throws AuthorizationException when the user cannot access the message's chatable
+     */
+    public function authorizeChatableAccess(ChatMessage $message, ?Authenticatable $user): void
+    {
+        $chatable = $message->chat?->chatable;
+
+        $allowed = $user !== null
+            && $chatable !== null
+            && $chatable::query()
+                ->hasAccessToCreation($user)
+                ->whereKey($chatable->getKey())
+                ->exists();
+
+        if (! $allowed) {
+            throw new AuthorizationException(__('You are not allowed to update this message.'));
+        }
+    }
+
+    /**
      * Edit the content and attachments of a chat message.
      *
      * The message row is locked during the check so that a concurrent
