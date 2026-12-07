@@ -60,6 +60,13 @@
     },
   })
 
+  // A zero metric has nothing to drill into, so it is rendered without a link.
+  const linkHref = computed(() => {
+    const isZero = props.value !== null && props.value !== '' && Number(props.value) === 0
+
+    return isZero ? null : props.href
+  })
+
   const displayValue = computed(() => {
     const raw = props.value
     const numeric = typeof raw === 'number' || (typeof raw === 'string' && /^\d+$/.test(raw))
@@ -101,8 +108,8 @@
     :elevation="elevation"
     :rounded="rounded"
     :border="border"
-    :href="href ?? undefined"
-    :link="!!href"
+    :href="linkHref ?? undefined"
+    :link="!!linkHref"
   >
     <v-card-text class="ue-metric-card__body d-flex align-center px-4 py-4 ga-2">
       <v-sheet v-if="appendIcon"

@@ -24,6 +24,22 @@ describe('ue-metric', () => {
     expect(wrapper.text()).toContain('In Progress')
   })
 
+  test('a zero metric renders without its href link', () => {
+    const linked = mountMetric({ value: 0, href: '/press-releases?filter=x' })
+    expect(linked.find('a').exists()).toBe(false)
+    expect(linked.attributes('href')).toBeUndefined()
+  })
+
+  test('a non-zero metric keeps its href link', () => {
+    const wrapper = mountMetric({ value: 3, href: '/press-releases?filter=x' })
+    expect(wrapper.find('a').attributes('href')).toBe('/press-releases?filter=x')
+  })
+
+  test('a string "0" counts as zero, an empty value does not', () => {
+    expect(mountMetric({ value: '0', href: '/x' }).find('a').exists()).toBe(false)
+    expect(mountMetric({ value: '', href: '/x' }).find('a').exists()).toBe(true)
+  })
+
   test('horizontal layout renders label, divider and value in order', () => {
     const wrapper = mountMetric({ layout: 'horizontal', color: 'primary', labelColor: 'grey-darken-1' })
 

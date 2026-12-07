@@ -54,16 +54,27 @@ export default function useTableFilters(props) {
 
   // Filter Status
   const mainFilters = ref( props.filterList ?? [])
+  // A drill-down link may carry a registry status that is not a tab (e.g. "your-pending-assignments"). The URL is
+  // trusted for that, while a status restored from the localStorage cache must still be a tab.
+  const urlStatus = typeof queryParameters.filter?.status === 'string' ? queryParameters.filter.status : null
   let initialFilterSlug = lastParameters.filter?.status ?? props.navActive ?? 'all'
-  if(mainFilters.value.length > 0 && !_.find(mainFilters.value, { slug: initialFilterSlug })){
+  if(mainFilters.value.length > 0 && !_.find(mainFilters.value, { slug: initialFilterSlug }) && initialFilterSlug !== urlStatus){
     initialFilterSlug = 'all'
   }
   const activeFilterSlug = ref(initialFilterSlug)
   const activeFilter = computed(() => _.find(mainFilters.value, { slug: activeFilterSlug.value }) )
 
+  // Registry slugs combined with the status, from a drill-down link: ?filter={"status":"isStateableInReview","scopes":["my-assignments"]}
+  // Read from the URL only (not the localStorage cache, so a plain visit to "All" never inherits them). Choosing another tab drops them.
+  const urlScopeSlugs = Array.isArray(queryParameters.filter?.scopes)
+    ? queryParameters.filter.scopes.filter((slug) => typeof slug === 'string')
+    : []
+  const activeScopeSlugs = ref(urlScopeSlugs)
+
   // Filter Button Options
   const filterBtnTitle = computed(() => ({
-    text: `${activeFilter.value?.name} (${activeFilter.value?.number})`
+    // a drill-down status is not a tab, so there may be no matching filter to label
+    text: activeFilter.value ? `${activeFilter.value.name} (${activeFilter.value.number})` : ''
   }))
 
   // Methods
@@ -83,6 +94,7 @@ export default function useTableFilters(props) {
   const setFilterSlug = (slug) => {
     if(activeFilterSlug.value !== slug){
       activeFilterSlug.value = slug
+      activeScopeSlugs.value = []
 
       return true
     }
@@ -228,6 +240,7 @@ export default function useTableFilters(props) {
     // Status
     activeFilterSlug,
     activeFilter,
+    activeScopeSlugs,
     mainFilters,
 
 

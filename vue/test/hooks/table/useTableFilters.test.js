@@ -62,6 +62,62 @@ describe('useTableFilters', () => {
     expect(wrapper.vm.activeFilterSlug).toBe('active')
   })
 
+  describe('drill-down scopes from the URL', () => {
+    const withFilterQuery = (filter) => {
+      const url = new URL('https://example.com/press-releases')
+      url.searchParams.set('filter', JSON.stringify(filter))
+      Object.defineProperty(window, 'location', { value: url, writable: true })
+    }
+
+    const stateList = [
+      { slug: 'all', name: 'All' },
+      { slug: 'isStateableInReview', name: 'In Review' },
+    ]
+
+    test('keeps the scopes from the URL when a status is active', async () => {
+      withFilterQuery({ status: 'isStateableInReview', scopes: ['my-assignments'] })
+
+      const wrapper = await factory({ filterList: stateList })
+
+      expect(wrapper.vm.activeFilterSlug).toBe('isStateableInReview')
+      expect(wrapper.vm.activeScopeSlugs).toEqual(['my-assignments'])
+    })
+
+    test('keeps URL scopes when no status is given (status stays "all")', async () => {
+      withFilterQuery({ scopes: ['my-assignments'] })
+
+      const wrapper = await factory({ filterList: stateList })
+
+      expect(wrapper.vm.activeFilterSlug).toBe('all')
+      expect(wrapper.vm.activeScopeSlugs).toEqual(['my-assignments'])
+    })
+
+    test('keeps a URL status that is not a tab (drill-down registry slug)', async () => {
+      withFilterQuery({ status: 'your-pending-assignments' })
+
+      const wrapper = await factory({ filterList: stateList })
+
+      expect(wrapper.vm.activeFilterSlug).toBe('your-pending-assignments')
+    })
+
+    test('ignores non-string scope entries', async () => {
+      withFilterQuery({ status: 'isStateableInReview', scopes: ['my-assignments', { evil: true }, 3] })
+
+      const wrapper = await factory({ filterList: stateList })
+
+      expect(wrapper.vm.activeScopeSlugs).toEqual(['my-assignments'])
+    })
+
+    test('choosing another tab drops the scopes', async () => {
+      withFilterQuery({ status: 'isStateableInReview', scopes: ['my-assignments'] })
+
+      const wrapper = await factory({ filterList: stateList })
+      wrapper.vm.setFilterSlug('all')
+
+      expect(wrapper.vm.activeScopeSlugs).toEqual([])
+    })
+  })
+
   test('setMainFilters updates mainFilters', async () => {
     const wrapper = await factory()
     const newFilters = [{ slug: 'draft', name: 'Draft' }]

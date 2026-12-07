@@ -386,6 +386,13 @@ export default function useTable (props, context) {
       }
     }
 
+    if(TableFilters.activeScopeSlugs.value.length){
+      payload.filter = {
+        ...(payload.filter ?? {}),
+        scopes: [...TableFilters.activeScopeSlugs.value],
+      }
+    }
+
     if(!_.isEmpty(TableFilters.activeAdvancedFilters.value)){
       payload.filter = {
         ...(payload.filter ?? {}),
@@ -459,6 +466,10 @@ export default function useTable (props, context) {
     }
 
     if (TableFilters.activeFilterSlug.value !== 'all') {
+      return false
+    }
+
+    if (TableFilters.activeScopeSlugs.value.length) {
       return false
     }
 

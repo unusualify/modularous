@@ -84,6 +84,13 @@
 
   const isHorizontal = computed(() => props.layout === 'horizontal');
 
+  // A zero metric has nothing to drill into, so it is rendered without a link.
+  const linkHref = computed(() => {
+    const isZero = props.value !== null && props.value !== '' && Number(props.value) === 0;
+
+    return isZero ? null : props.href;
+  });
+
   // Compute classes based on provided props
   const cardClasses = computed(() => {
     return {
@@ -146,8 +153,8 @@
     :elevation="elevation"
     :rounded="rounded"
     :border="border"
-    :href="href ?? undefined"
-    :link="!!href"
+    :href="linkHref ?? undefined"
+    :link="!!linkHref"
   >
     <v-card-text v-if="isHorizontal" class="ue-metric__body d-flex align-center flex-grow-1 ga-3 px-4 py-4">
       <v-icon
