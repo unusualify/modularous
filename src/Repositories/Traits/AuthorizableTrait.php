@@ -26,6 +26,20 @@ trait AuthorizableTrait
         return $fields;
     }
 
+    /**
+     * Status slug => scope names for the authorization filters (no database access).
+     *
+     * @return array<string, array<int, string>>
+     */
+    public function getFilterScopeMapAuthorizableTrait(): array
+    {
+        return [
+            'authorized' => ['hasAnyAuthorization'],
+            'unauthorized' => ['unauthorized'],
+            'your-authorizations' => ['isAuthorizedToYou'],
+        ];
+    }
+
     public function getTableFiltersAuthorizableTrait($scope = null): array
     {
         $model = $this->getModel();

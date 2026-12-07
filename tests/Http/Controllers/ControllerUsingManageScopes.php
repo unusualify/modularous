@@ -19,6 +19,9 @@ class ControllerUsingManageScopes extends Controller
 
     public $config = null;
 
+    /** @var object|null Repository stub; only needs getFilterScopeMap() when a test exercises the registry. */
+    public $repository = null;
+
     public string $titleColumnKey = 'name';
 
     /** @var array<string, array<string, mixed>> */

@@ -116,6 +116,69 @@ class FilterScopeCharacterizationTest extends TestCase
     }
 
     /**
+     * Registry-backed controller: slugs from the repository map resolve through the registry.
+     */
+    private function controllerWithRegistry(array $map): void
+    {
+        $this->controller->repository = new class($map)
+        {
+            public function __construct(private array $map) {}
+
+            public function getFilterScopeMap(): array
+            {
+                return $this->map;
+            }
+        };
+    }
+
+    /**
+     * The registry must produce exactly what the switch produces for every slug it covers.
+     */
+    public function test_registry_and_switch_agree_for_mapped_slugs(): void
+    {
+        $map = [
+            'my-assignments' => ['isActiveAssignee'],
+            'your-role-assignments' => ['isActiveAssigneeForYourRole'],
+            'completed-assignments' => ['completedAssignments'],
+            'pending-assignments' => ['pendingAssignments'],
+            'your-completed-assignments' => ['yourCompletedAssignments'],
+            'team-completed-assignments' => ['teamCompletedAssignments'],
+            'your-pending-assignments' => ['yourPendingAssignments'],
+            'team-pending-assignments' => ['teamPendingAssignments'],
+            'authorized' => ['hasAnyAuthorization'],
+            'unauthorized' => ['unauthorized'],
+            'your-authorizations' => ['isAuthorizedToYou'],
+        ];
+
+        foreach (array_keys($map) as $slug) {
+            $this->controller->repository = null;
+            $fromSwitch = $this->scopeFor($slug);
+
+            $this->controllerWithRegistry($map);
+            $fromRegistry = $this->scopeFor($slug);
+
+            $this->assertSame($fromSwitch, $fromRegistry, "registry and switch differ for {$slug}");
+        }
+    }
+
+    public function test_registry_resolves_composite_slug_to_multiple_scopes(): void
+    {
+        $this->controllerWithRegistry(['team-open' => ['teamPendingAssignments', 'isAuthorizedToYou']]);
+
+        $this->assertSame(
+            ['teamPendingAssignments' => true, 'isAuthorizedToYou' => true],
+            $this->scopeFor('team-open')
+        );
+    }
+
+    public function test_registry_does_not_claim_stateable_slugs(): void
+    {
+        $this->controllerWithRegistry(['my-assignments' => ['isActiveAssignee']]);
+
+        $this->assertSame(['isStateable' => 'in-review'], $this->scopeFor('isStateableInReview'));
+    }
+
+    /**
      * CURRENT behavior: filterScope() does not check allowedRoles for assignment slugs.
      * Role gating only happens when counts are rendered (AssignmentTrait::getTableFiltersAssignmentTrait).
      * This test pins the current (ungated) output on purpose; flip it when the refactor adds the gate.

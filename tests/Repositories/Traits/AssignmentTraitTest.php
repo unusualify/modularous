@@ -24,6 +24,28 @@ class AssignmentTraitTest extends RepositoryTestCase
         $this->repository = App::make(AssignmentTestRepository::class);
     }
 
+    public function test_assignment_filter_scope_map_is_pinned(): void
+    {
+        $this->assertSame([
+            'my-assignments' => ['isActiveAssignee'],
+            'your-role-assignments' => ['isActiveAssigneeForYourRole'],
+            'completed-assignments' => ['completedAssignments'],
+            'pending-assignments' => ['pendingAssignments'],
+            'your-completed-assignments' => ['yourCompletedAssignments'],
+            'team-completed-assignments' => ['teamCompletedAssignments'],
+            'your-pending-assignments' => ['yourPendingAssignments'],
+            'team-pending-assignments' => ['teamPendingAssignments'],
+        ], $this->repository->getFilterScopeMapAssignmentTrait());
+    }
+
+    public function test_repository_aggregates_assignment_scope_map_through_method_transformers(): void
+    {
+        $map = $this->repository->getFilterScopeMap();
+
+        $this->assertSame(['isActiveAssignee'], $map['my-assignments']);
+        $this->assertSame(['teamPendingAssignments'], $map['team-pending-assignments']);
+    }
+
     public function test_assignment_filter_definitions_declare_scopes_matching_params()
     {
         $filters = $this->repository->getTableFiltersAssignmentTrait([]);

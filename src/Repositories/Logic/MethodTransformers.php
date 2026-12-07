@@ -378,6 +378,23 @@ trait MethodTransformers
     }
 
     /**
+     * Status slug => scope names, contributed by the repository traits.
+     * Unlike getTableFilters() this never queries the database.
+     *
+     * @return array<string, array<int, string>>
+     */
+    public function getFilterScopeMap(): array
+    {
+        $map = [];
+
+        foreach ($this->traitsMethods(__FUNCTION__) as $method) {
+            $map = array_merge($map, $this->$method());
+        }
+
+        return $map;
+    }
+
+    /**
      * @return array
      */
     public function getFormActions(?User $user, array $scope = [])

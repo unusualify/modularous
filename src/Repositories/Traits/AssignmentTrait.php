@@ -65,6 +65,25 @@ trait AssignmentTrait
         $scopes['everAssignedToYourRoleOrHasAuthorization'] = true;
     }
 
+    /**
+     * Status slug => scope names for the assignment filters (no role gating, no database access).
+     *
+     * @return array<string, array<int, string>>
+     */
+    public function getFilterScopeMapAssignmentTrait(): array
+    {
+        return [
+            'my-assignments' => ['isActiveAssignee'],
+            'your-role-assignments' => ['isActiveAssigneeForYourRole'],
+            'completed-assignments' => ['completedAssignments'],
+            'pending-assignments' => ['pendingAssignments'],
+            'your-completed-assignments' => ['yourCompletedAssignments'],
+            'team-completed-assignments' => ['teamCompletedAssignments'],
+            'your-pending-assignments' => ['yourPendingAssignments'],
+            'team-pending-assignments' => ['teamPendingAssignments'],
+        ];
+    }
+
     public function getTableFiltersAssignmentTrait($scope = null): array
     {
         $tableFilters = [];

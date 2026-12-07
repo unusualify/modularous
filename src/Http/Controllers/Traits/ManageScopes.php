@@ -108,6 +108,17 @@ trait ManageScopes
 
         $this->filters = array_merge($this->defaultFilters ?? [], $this->filters ?? []);
 
+        // Registry first: slugs declared by the repository traits resolve without the switch below.
+        $registeredScopes = array_key_exists('status', $requestFilters) ? $this->registeredStatusScopes() : [];
+
+        if (array_key_exists('status', $requestFilters) && is_string($requestFilters['status']) && array_key_exists($requestFilters['status'], $registeredScopes)) {
+            foreach ($registeredScopes[$requestFilters['status']] as $scopeName) {
+                $scope[$scopeName] = true;
+            }
+
+            unset($requestFilters['status']);
+        }
+
         if (array_key_exists('status', $requestFilters)) {
             switch ($requestFilters['status']) {
                 // General Filters
@@ -277,6 +288,21 @@ trait ManageScopes
         }
 
         return array_merge($searchFilters, $filter ?? []);
+    }
+
+    /**
+     * Status slug => scope names registered by the repository traits.
+     * Empty when the controller has no repository, leaving the status switch as the only resolver.
+     *
+     * @return array<string, array<int, string>>
+     */
+    protected function registeredStatusScopes(): array
+    {
+        if (! isset($this->repository) || ! method_exists($this->repository, 'getFilterScopeMap')) {
+            return [];
+        }
+
+        return $this->repository->getFilterScopeMap();
     }
 
     /**
