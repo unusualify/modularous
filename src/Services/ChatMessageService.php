@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Unusualify\Modularous\Entities\Chat;
 use Unusualify\Modularous\Entities\ChatMessage;
 use Unusualify\Modularous\Entities\ChatMessageStar;
+use Unusualify\Modularous\Entities\Traits\HasCreator;
 use Unusualify\Modularous\Facades\Filepond;
 
 class ChatMessageService
@@ -120,15 +121,35 @@ class ChatMessageService
         $chatable = $message->chat?->chatable;
 
         $allowed = $user !== null
-            && $chatable !== null
-            && $chatable::query()
-                ->hasAccessToCreation($user)
-                ->whereKey($chatable->getKey())
-                ->exists();
+            && $chatable instanceof Model
+            && ($this->isChatableOwner($chatable, $user) || $this->hasCreatorAccessToChatable($chatable, $user));
 
         if (! $allowed) {
             throw new AuthorizationException(__('You are not allowed to update this message.'));
         }
+    }
+
+    /**
+     * The chatable is the user's own record (e.g. a user chatting with themselves).
+     */
+    protected function isChatableOwner(Model $chatable, Authenticatable $user): bool
+    {
+        return $user instanceof Model && $chatable->is($user);
+    }
+
+    /**
+     * Creation-access rule of chatables that use HasCreator. Other models have no such rule, so access is denied.
+     */
+    protected function hasCreatorAccessToChatable(Model $chatable, Authenticatable $user): bool
+    {
+        if (! in_array(HasCreator::class, class_uses_recursive($chatable), true)) {
+            return false;
+        }
+
+        return $chatable->newQuery()
+            ->hasAccessToCreation($user)
+            ->whereKey($chatable->getKey())
+            ->exists();
     }
 
     /**
