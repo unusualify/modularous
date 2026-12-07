@@ -25,6 +25,13 @@ class AuthorizableTraitTest extends RepositoryTestCase
         $this->repository = App::make(AuthorizableTestRepository::class);
     }
 
+    public function test_authorizable_filter_definitions_declare_scopes_matching_params()
+    {
+        foreach ($this->repository->getTableFiltersAuthorizableTrait([]) as $filter) {
+            $this->assertSame($filter['params'], $filter['scopes'], "scopes must mirror params for {$filter['slug']}");
+        }
+    }
+
     public function test_get_table_filters_authorizable_trait_returns_expected_filters()
     {
         $filters = $this->repository->getTableFiltersAuthorizableTrait([]);

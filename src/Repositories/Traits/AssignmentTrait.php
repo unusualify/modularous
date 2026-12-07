@@ -74,12 +74,14 @@ trait AssignmentTrait
             'slug' => 'my-assignments',
             'methods' => 'getCountFor',
             'params' => ['isActiveAssignee'],
+            'scopes' => ['isActiveAssignee'],
         ];
         $tableFilters[] = [
             'name' => ___('listing.filter.your-role-assignments'),
             'slug' => 'your-role-assignments',
             'methods' => 'getCountFor',
             'params' => ['isActiveAssigneeForYourRole'],
+            'scopes' => ['isActiveAssigneeForYourRole'],
         ];
 
         $assignableTotalDataPermission = $this->isAllowedItem(
@@ -94,12 +96,14 @@ trait AssignmentTrait
                 'slug' => 'completed-assignments',
                 'methods' => 'getCountFor',
                 'params' => ['completedAssignments'],
+                'scopes' => ['completedAssignments'],
             ];
             $tableFilters[] = [
                 'name' => ___('listing.filter.pending-assignments'),
                 'slug' => 'pending-assignments',
                 'methods' => 'getCountFor',
                 'params' => ['pendingAssignments'],
+                'scopes' => ['pendingAssignments'],
             ];
         }
 
@@ -108,24 +112,28 @@ trait AssignmentTrait
             'slug' => 'your-completed-assignments',
             'methods' => 'getCountFor',
             'params' => ['yourCompletedAssignments'],
+            'scopes' => ['yourCompletedAssignments'],
         ];
         $tableFilters[] = [
             'name' => ___('listing.filter.team-completed-assignments'),
             'slug' => 'team-completed-assignments',
             'methods' => 'getCountFor',
             'params' => ['teamCompletedAssignments'],
+            'scopes' => ['teamCompletedAssignments'],
         ];
         $tableFilters[] = [
             'name' => ___('listing.filter.your-pending-assignments'),
             'slug' => 'your-pending-assignments',
             'methods' => 'getCountFor',
             'params' => ['yourPendingAssignments'],
+            'scopes' => ['yourPendingAssignments'],
         ];
         $tableFilters[] = [
             'name' => ___('listing.filter.team-pending-assignments'),
             'slug' => 'team-pending-assignments',
             'methods' => 'getCountFor',
             'params' => ['teamPendingAssignments'],
+            'scopes' => ['teamPendingAssignments'],
         ];
 
         return $tableFilters;

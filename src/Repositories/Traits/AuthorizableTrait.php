@@ -38,6 +38,7 @@ trait AuthorizableTrait
                 'slug' => 'authorized',
                 'methods' => 'getCountFor',
                 'params' => ['hasAnyAuthorization'],
+                'scopes' => ['hasAnyAuthorization'],
             ];
 
             $tableFilters[] = [
@@ -45,6 +46,7 @@ trait AuthorizableTrait
                 'slug' => 'unauthorized',
                 'methods' => 'getCountFor',
                 'params' => ['unauthorized'],
+                'scopes' => ['unauthorized'],
             ];
         }
 
@@ -53,6 +55,7 @@ trait AuthorizableTrait
             'slug' => 'your-authorizations',
             'methods' => 'getCountFor',
             'params' => ['isAuthorizedToYou'],
+            'scopes' => ['isAuthorizedToYou'],
         ];
 
         return $tableFilters;

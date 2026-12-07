@@ -159,7 +159,7 @@ trait TableFilters
                 );
             }
 
-            $carry[] = Arr::except($filter, ['methods', 'params', 'force', 'skipCount']);
+            $carry[] = Arr::except($filter, ['methods', 'params', 'scopes', 'force', 'skipCount']);
 
             return $carry;
         }, []);

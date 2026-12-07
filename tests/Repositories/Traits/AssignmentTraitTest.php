@@ -24,6 +24,17 @@ class AssignmentTraitTest extends RepositoryTestCase
         $this->repository = App::make(AssignmentTestRepository::class);
     }
 
+    public function test_assignment_filter_definitions_declare_scopes_matching_params()
+    {
+        $filters = $this->repository->getTableFiltersAssignmentTrait([]);
+
+        $this->assertNotEmpty($filters);
+
+        foreach ($filters as $filter) {
+            $this->assertSame($filter['params'], $filter['scopes'], "scopes must mirror params for {$filter['slug']}");
+        }
+    }
+
     public function test_set_columns_assignment_trait_collects_assignment_inputs()
     {
         $repo = new class
