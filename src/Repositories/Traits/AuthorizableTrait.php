@@ -37,6 +37,11 @@ trait AuthorizableTrait
             'authorized' => ['scopes' => ['hasAnyAuthorization']],
             'unauthorized' => ['scopes' => ['unauthorized']],
             'your-authorizations' => ['scopes' => ['isAuthorizedToYou']],
+            // Drill-down slug for the team metrics ("authorized to your role"); not a tab, so it is not in getTableFilters().
+            'your-role-authorizations' => ['scopes' => ['isAuthorizedToYourRole']],
+            // "Order Messages" drill-downs: press releases whose latest chat message is from the client, per authorization.
+            'unanswered-messages' => ['scopes' => ['hasUnansweredChatMessageFromClient', 'isAuthorizedToYou']],
+            'your-role-unanswered-messages' => ['scopes' => ['hasUnansweredChatMessageFromClient', 'isAuthorizedToYourRole']],
         ];
     }
 

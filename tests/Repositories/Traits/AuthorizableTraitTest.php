@@ -31,6 +31,9 @@ class AuthorizableTraitTest extends RepositoryTestCase
             'authorized' => ['scopes' => ['hasAnyAuthorization']],
             'unauthorized' => ['scopes' => ['unauthorized']],
             'your-authorizations' => ['scopes' => ['isAuthorizedToYou']],
+            'your-role-authorizations' => ['scopes' => ['isAuthorizedToYourRole']],
+            'unanswered-messages' => ['scopes' => ['hasUnansweredChatMessageFromClient', 'isAuthorizedToYou']],
+            'your-role-unanswered-messages' => ['scopes' => ['hasUnansweredChatMessageFromClient', 'isAuthorizedToYourRole']],
         ], $this->repository->getFilterScopeMapAuthorizableTrait());
     }
 

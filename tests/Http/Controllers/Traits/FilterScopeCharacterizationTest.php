@@ -28,6 +28,22 @@ class FilterScopeCharacterizationTest extends TestCase
         parent::setUp();
 
         $this->controller = new ControllerUsingManageScopes;
+
+        // Assignment and authorization slugs are resolved by the repository registry (the status switch no longer
+        // handles them). Ungated here; the role gate has its own tests below.
+        $this->controllerWithRegistry([
+            'my-assignments' => ['scopes' => ['isActiveAssignee']],
+            'your-role-assignments' => ['scopes' => ['isActiveAssigneeForYourRole']],
+            'completed-assignments' => ['scopes' => ['completedAssignments']],
+            'pending-assignments' => ['scopes' => ['pendingAssignments']],
+            'your-completed-assignments' => ['scopes' => ['yourCompletedAssignments']],
+            'team-completed-assignments' => ['scopes' => ['teamCompletedAssignments']],
+            'your-pending-assignments' => ['scopes' => ['yourPendingAssignments']],
+            'team-pending-assignments' => ['scopes' => ['teamPendingAssignments']],
+            'authorized' => ['scopes' => ['hasAnyAuthorization']],
+            'unauthorized' => ['scopes' => ['unauthorized']],
+            'your-authorizations' => ['scopes' => ['isAuthorizedToYou']],
+        ]);
     }
 
     protected function tearDown(): void
@@ -141,37 +157,6 @@ class FilterScopeCharacterizationTest extends TestCase
         };
     }
 
-    /**
-     * The registry must produce exactly what the switch produces for every slug it covers.
-     */
-    public function test_registry_and_switch_agree_for_mapped_slugs(): void
-    {
-        // Ungated entries: the role gate is covered by its own tests below.
-        $map = [
-            'my-assignments' => ['scopes' => ['isActiveAssignee']],
-            'your-role-assignments' => ['scopes' => ['isActiveAssigneeForYourRole']],
-            'completed-assignments' => ['scopes' => ['completedAssignments']],
-            'pending-assignments' => ['scopes' => ['pendingAssignments']],
-            'your-completed-assignments' => ['scopes' => ['yourCompletedAssignments']],
-            'team-completed-assignments' => ['scopes' => ['teamCompletedAssignments']],
-            'your-pending-assignments' => ['scopes' => ['yourPendingAssignments']],
-            'team-pending-assignments' => ['scopes' => ['teamPendingAssignments']],
-            'authorized' => ['scopes' => ['hasAnyAuthorization']],
-            'unauthorized' => ['scopes' => ['unauthorized']],
-            'your-authorizations' => ['scopes' => ['isAuthorizedToYou']],
-        ];
-
-        foreach (array_keys($map) as $slug) {
-            $this->controller->repository = null;
-            $fromSwitch = $this->scopeFor($slug);
-
-            $this->controllerWithRegistry($map);
-            $fromRegistry = $this->scopeFor($slug);
-
-            $this->assertSame($fromSwitch, $fromRegistry, "registry and switch differ for {$slug}");
-        }
-    }
-
     public function test_registry_resolves_composite_slug_to_multiple_scopes(): void
     {
         $this->controllerWithRegistry(['team-open' => ['scopes' => ['teamPendingAssignments', 'isAuthorizedToYou']]]);
@@ -212,13 +197,57 @@ class FilterScopeCharacterizationTest extends TestCase
         $this->assertSame(['isStateable' => 'in-review'], $this->scopeFor('isStateableInReview'));
     }
 
-    /**
-     * CURRENT behavior of the status switch, which only runs when no registry is available (no repository).
-     * The switch does not check allowedRoles. With a repository, completed-assignments is resolved by the
-     * registry and gated (see test_registry_denies_gated_slug_when_user_lacks_the_role).
-     */
-    public function test_completed_assignments_slug_is_not_role_gated_in_filter_scope_today(): void
+    private function scopeForFilters(array $filters): array
     {
-        $this->assertSame(['completedAssignments' => true], $this->scopeFor('completed-assignments'));
+        $this->controller->setRequest(Request::create('/', 'GET', [
+            'filter' => json_encode($filters),
+        ]));
+
+        return $this->controller->invokeFilterScope();
+    }
+
+    public function test_combined_status_and_registry_slug_narrow_the_same_query(): void
+    {
+        $this->assertEqualsCanonicalizing(
+            ['isStateable' => 'in-review', 'isActiveAssignee' => true],
+            $this->scopeForFilters(['status' => 'isStateableInReview', 'scopes' => ['my-assignments']])
+        );
+    }
+
+    public function test_combined_filter_ignores_unknown_slugs(): void
+    {
+        $this->assertSame(
+            ['isStateable' => 'in-review'],
+            $this->scopeForFilters(['status' => 'isStateableInReview', 'scopes' => ['not-a-registry-slug']])
+        );
+    }
+
+    public function test_combined_filter_cannot_name_a_raw_scope(): void
+    {
+        // Only registry slugs are accepted, so a raw scope name never becomes a scope call.
+        $this->assertSame([], $this->scopeForFilters(['scopes' => ['isActiveAssignee']]));
+    }
+
+    public function test_combined_filter_denies_a_gated_slug_the_user_cannot_see(): void
+    {
+        $this->controllerWithRegistry([
+            'my-assignments' => ['scopes' => ['isActiveAssignee'], 'allowedRoles' => ['manager']],
+        ]);
+
+        $this->assertEqualsCanonicalizing(
+            ['isStateable' => 'in-review', 'id' => []],
+            $this->scopeForFilters(['status' => 'isStateableInReview', 'scopes' => ['my-assignments']])
+        );
+    }
+
+    /**
+     * Without a repository the registry is empty, so an assignment slug is no longer a known status.
+     * Only controllers with a repository call filterScope() with these slugs today.
+     */
+    public function test_assignment_slug_is_unknown_without_a_repository(): void
+    {
+        $this->controller->repository = null;
+
+        $this->assertSame([], $this->scopeFor('completed-assignments'));
     }
 }

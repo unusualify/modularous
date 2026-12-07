@@ -110,21 +110,27 @@ trait ManageScopes
         $this->filters = array_merge($this->defaultFilters ?? [], $this->filters ?? []);
 
         // Registry first: slugs declared by the repository traits resolve without the switch below.
-        $registeredScopes = array_key_exists('status', $requestFilters) ? $this->registeredStatusScopes() : [];
+        // Only look up the registry when a status or combined slug is requested (keeps plain index calls untouched).
+        $registeredScopes = array_key_exists('status', $requestFilters) || array_key_exists('scopes', $requestFilters)
+            ? $this->registeredStatusScopes()
+            : [];
 
         if (array_key_exists('status', $requestFilters) && is_string($requestFilters['status']) && array_key_exists($requestFilters['status'], $registeredScopes)) {
-            $definition = $registeredScopes[$requestFilters['status']];
-
-            if ($this->isRegisteredFilterAllowed($definition['allowedRoles'] ?? null)) {
-                foreach ($definition['scopes'] as $scopeName) {
-                    $scope[$scopeName] = true;
-                }
-            } else {
-                // Denied: match no rows instead of silently falling back to the unfiltered list.
-                $scope['id'] = [];
-            }
+            $scope = array_merge($scope, $this->registeredSlugScopes($requestFilters['status'], $registeredScopes));
 
             unset($requestFilters['status']);
+        }
+
+        // Combined filters: {"status": "isStateableInReview", "scopes": ["my-assignments"]} narrows the status by
+        // registry slugs. Each slug goes through the same role gate; unknown slugs are ignored.
+        if (array_key_exists('scopes', $requestFilters)) {
+            foreach ((array) $requestFilters['scopes'] as $slug) {
+                if (is_string($slug)) {
+                    $scope = array_merge($scope, $this->registeredSlugScopes($slug, $registeredScopes));
+                }
+            }
+
+            unset($requestFilters['scopes']);
         }
 
         if (array_key_exists('status', $requestFilters)) {
@@ -146,52 +152,7 @@ trait ManageScopes
                     $scope['mine'] = true;
 
                     break;
-                    // Authorizable Filters
-                case 'authorized':
-                    $scope['hasAnyAuthorization'] = true;
-
-                    break;
-                case 'unauthorized':
-                    $scope['unauthorized'] = true;
-
-                    break;
-                case 'your-authorizations':
-                    $scope['isAuthorizedToYou'] = true;
-
-                    break;
-                    // Assignable Filters
-                case 'my-assignments':
-                    $scope['isActiveAssignee'] = true;
-
-                    break;
-                case 'your-role-assignments':
-                    $scope['isActiveAssigneeForYourRole'] = true;
-
-                    break;
-                case 'completed-assignments':
-                    $scope['completedAssignments'] = true;
-
-                    break;
-                case 'pending-assignments':
-                    $scope['pendingAssignments'] = true;
-
-                    break;
-                case 'your-completed-assignments':
-                    $scope['yourCompletedAssignments'] = true;
-
-                    break;
-                case 'your-pending-assignments':
-                    $scope['yourPendingAssignments'] = true;
-
-                    break;
-                case 'team-completed-assignments':
-                    $scope['teamCompletedAssignments'] = true;
-
-                    break;
-                case 'team-pending-assignments':
-                    $scope['teamPendingAssignments'] = true;
-
-                    break;
+                    // Authorizable and assignable slugs are resolved by the repository registry (see registeredStatusScopes()).
 
                 default:
                     $customMainFilters = $this->getConfigFieldsByRoute('table_filters', []);
@@ -311,6 +272,28 @@ trait ManageScopes
         }
 
         return $this->repository->getFilterScopeMap();
+    }
+
+    /**
+     * Scope additions for one registry slug. A slug the user may not see matches no rows; an unknown slug adds nothing.
+     *
+     * @param  array<string, array{scopes: array<int, string>, allowedRoles?: array<int, string>|null}>  $registry
+     * @return array<string, mixed>
+     */
+    protected function registeredSlugScopes(string $slug, array $registry): array
+    {
+        if (! array_key_exists($slug, $registry)) {
+            return [];
+        }
+
+        $definition = $registry[$slug];
+
+        if (! $this->isRegisteredFilterAllowed($definition['allowedRoles'] ?? null)) {
+            // Denied: match no rows instead of silently falling back to the unfiltered list.
+            return ['id' => []];
+        }
+
+        return array_fill_keys($definition['scopes'], true);
     }
 
     /**
