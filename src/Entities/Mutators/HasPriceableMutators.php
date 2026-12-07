@@ -50,7 +50,7 @@ trait HasPriceableMutators
     {
         return Attribute::make(
             get: function ($value) {
-                return false;
+                // return false;
 
                 return (bool) ($this->basePrice ? ($this->basePrice->has_language_based_price ?? false) : false);
             },
