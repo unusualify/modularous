@@ -480,18 +480,9 @@ export default function useValidation (props) {
         if (Object.prototype.hasOwnProperty.call(input, 'rules')) {
           input.rawRules = !isset(input.rawRules) ? input.rules : input.rawRules
 
-          const rules = isString(input.rawRules) ? input.rawRules.split('|') : input.rawRules
-
-          input.rules = []
-          rules.forEach((rule) => {
-            if (isString(rule)) {
-              rule = rule.split(':')
-            }
-            const validator = makeRule(rule, input.label)
-            if (validator) {
-              input.rules.push(validator)
-            }
-          })
+          // Live rule: reads rawRules at validation time, so formEvent toggles (which change
+          // rawRules after this compile) take effect without rebuilding the schema
+          input.rules = [(v) => validateInput(input, v)]
         }
         if (isset(input.schema)) {
           input.schema = invokeRuleGenerator(input.schema)

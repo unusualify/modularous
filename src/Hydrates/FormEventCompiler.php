@@ -490,8 +490,11 @@ final class FormEventCompiler
     {
         $toggleValue = array_shift($args) ?? 'toggleValue';
         $toggleLevel = array_shift($args) ?? -1;
+        // Optional scope: 'rules' toggles rawRules only and leaves d-none to other toggles
+        $toggleScope = array_shift($args);
+        $scopeSuffix = $toggleScope ? ":{$toggleScope}" : '';
 
-        return $targetInputName ? "formatToggleInput:{$targetInputName}:{$toggleValue}:{$toggleLevel}" : null;
+        return $targetInputName ? "formatToggleInput:{$targetInputName}:{$toggleValue}:{$toggleLevel}{$scopeSuffix}" : null;
     }
 
     private static function hasFormEventsKey(array $input): bool

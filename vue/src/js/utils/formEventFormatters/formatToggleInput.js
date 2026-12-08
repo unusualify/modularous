@@ -5,6 +5,8 @@ import _ from 'lodash-es'
 import store from '@/store'  // Adjust path to your store file
 import { CACHE } from '@/store/mutations'
 
+// args: target, value path, level, scope
+//   scope 'rules' → only rawRules is toggled; d-none is left to other toggles
 export default async function formatToggleInput(args, model, schema, input, index = null, preview = []) {
   const inputNotation = formatHelpers.getInputToFormat(args, model, schema, index )
 
@@ -14,6 +16,7 @@ export default async function formatToggleInput(args, model, schema, input, inde
   const inputToFormat = inputNotation // 1.
   const setPropFormat = args.shift() ?? 'items.*.toggleValue' // 2.
   let toggleLevel = args.shift() ?? '-1' // 3.
+  const toggleScope = args.shift() ?? 'all' // 4.
 
   toggleLevel = parseInt(toggleLevel) ?? -1
 
@@ -32,101 +35,68 @@ export default async function formatToggleInput(args, model, schema, input, inde
 
     let selfCacheMainKey = `formatToggleInput:${inputNotation}`
 
-    handleToggleInput(activate, inputNotation, targetInput, schema, selfCacheMainKey, toggleLevel)
+    handleToggleInput(activate, inputNotation, targetInput, schema, selfCacheMainKey, toggleLevel, 0, toggleScope)
   }
 }
 
-const toggleActivateOperations = {
-  class : 'd-none',
-  rawRules : '#',
-}
-const toggleDeactivateOperations = {
-  class : 'd-none',
-  rawRules : '',
+const isEmptyRule = (rule) => rule === undefined || rule === null || rule === ''
+
+const isHidden = (schema, notation) => {
+  const classes = _.get(schema, `${notation}.class`)
+
+  return typeof classes === 'string' && classes.split(' ').includes('d-none')
 }
 
-const handleToggleInput = (isActivate, toggleSetterNotation, input, schema, cacheParent, level = -1, count = 0) => {
+// One saved rule per input. A shared key per toggle origin made sibling inputs
+// restore each other's rules (e.g. the Spanish upload getting press_release_images' rule).
+const savedRuleKey = (cacheParent, toggleSetterNotation) => `${cacheParent}|${toggleSetterNotation}|rawRules`
+
+const handleToggleInput = (isActivate, toggleSetterNotation, input, schema, cacheParent, level = -1, count = 0, scope = 'all') => {
   count += 1
 
+  const rulesOnly = scope === 'rules'
+
+  // Visibility: activation removes d-none, deactivation adds it
+  if(!rulesOnly){
+    const classNotation = `${toggleSetterNotation}.class`
+    const currentClasses = _.get(schema, classNotation)
+    let classes = currentClasses ? currentClasses.split(' ') : []
+
+    if(isActivate){
+      classes = classes.filter(cls => cls !== 'd-none')
+    }else{
+      classes.push('d-none')
+      classes = _.uniq(classes)
+    }
+    _.set(schema, classNotation, classes.join(' '))
+  }
+
+  // Rules: a deactivated input must not validate; its rule is saved so it can come back unchanged
+  const rawRulesNotation = `${toggleSetterNotation}.rawRules`
+  const savedKey = savedRuleKey(cacheParent, toggleSetterNotation)
+  const currentRule = _.get(schema, rawRulesNotation)
+
   if(isActivate){
-    _.each(toggleActivateOperations, (value, propName) => {
-      let propSetterNotation = toggleSetterNotation + '.' + propName
-      let getterCachedNotation = toggleSetterNotation + '._cached-' + propName
-      let cacheKey = cacheParent ? `${cacheParent}:${propName}` : `${propName}`
-      let currentValue = _.get(schema, propSetterNotation)
-      let cachedDefaultValue = store.getters[CACHE.GET_LAST_CACHE](cacheKey) || _.get(schema, getterCachedNotation) || null
-      let newValue = currentValue
+    // A hidden input (d-none) keeps its rules cleared, with its whole subtree
+    if(rulesOnly && isHidden(schema, toggleSetterNotation)){
+      return
+    }
 
-      let valueChanged = false
+    // Only restore an input that is currently empty, so a rule set by another event is never overwritten
+    if(isEmptyRule(currentRule)){
+      const saved = store.getters[CACHE.GET_CACHE](savedKey)
+      const restored = !isEmptyRule(saved) ? saved : _.get(schema, `${toggleSetterNotation}._cached-rawRules`)
 
-      if(value === '#'){
-        if(cachedDefaultValue){
-          newValue = cachedDefaultValue
-          valueChanged = true
-        }
-      }else{
-        switch(propName){
-          case 'class':
-            let classes = currentValue ? currentValue.split(' ') : []
-            classes = classes.filter(cls => cls !== value)
-            newValue = classes.join(' ')
-            valueChanged = true
-            break
-          case 'rawRules':
-            newValue = value
-            valueChanged = true
-            break
-        }
+      if(!isEmptyRule(restored)){
+        _.set(schema, rawRulesNotation, restored)
       }
-
-      if(valueChanged){
-        if(cachedDefaultValue === undefined || cachedDefaultValue === null){
-          store.commit(CACHE.PUSH_CACHE, {key: cacheKey, value: currentValue})
-        }
-
-        _.set(schema, propSetterNotation, newValue)
-      }
-    })
+    }
   }else{
-    _.each(toggleDeactivateOperations, (value, propName) => {
-      let propSetterNotation = toggleSetterNotation + '.' + propName
-      let getterCachedNotation = toggleSetterNotation + '._cached-' + propName
-      let cacheKey = cacheParent ? `${cacheParent}:${propName}` : `${propName}`
-      let currentValue = _.get(schema, propSetterNotation)
-      let cachedDefaultValue = store.getters[CACHE.GET_LAST_CACHE](cacheKey) || _.get(schema, getterCachedNotation) || null
-      let newValue = currentValue
-
-      let valueChanged = false
-
-      if(value === '#'){
-        if(cachedDefaultValue){
-          newValue = cachedDefaultValue
-          valueChanged = true
-        }
-      }else{
-        switch(propName){
-          case 'class':
-            let classes = currentValue ? currentValue.split(' ') : []
-            classes.push(value)
-            classes = _.uniq(classes)
-            newValue = classes.join(' ')
-
-            valueChanged = true
-            break
-          case 'rawRules':
-            newValue = value
-            valueChanged = true
-            break
-        }
-      }
-
-      if(valueChanged){
-        if(cachedDefaultValue === undefined || cachedDefaultValue === null){
-          store.commit(CACHE.PUSH_CACHE, {key: cacheKey, value: currentValue})
-        }
-        _.set(schema, propSetterNotation, newValue)
-      }
-    })
+    // Save only a real rule; saving '' would wipe the rule saved by an earlier deactivation
+    if(!isEmptyRule(currentRule)){
+      store.commit(CACHE.PUT_CACHE, { key: savedKey, value: currentRule })
+    }
+    _.set(schema, rawRulesNotation, '')
   }
 
   if(level > -1 && level <= count){
@@ -135,8 +105,7 @@ const handleToggleInput = (isActivate, toggleSetterNotation, input, schema, cach
 
   if(input.schema && _.isObject(input.schema)){
     _.each(input.schema, (subInput, subInputName) => {
-      handleToggleInput(isActivate, `${toggleSetterNotation}.schema.${subInputName}`, subInput, schema, cacheParent, level, count)
+      handleToggleInput(isActivate, `${toggleSetterNotation}.schema.${subInputName}`, subInput, schema, cacheParent, level, count, scope)
     })
   }
 }
-

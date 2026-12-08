@@ -166,7 +166,8 @@ export default {
   getNewValue: (setPropFormat, handlerValue, handlerSchema) => {
     let newValue
 
-    if(handlerValue){
+    // false is a real value for checkboxes; it must reach the lookup
+    if(handlerValue || handlerValue === false){
       if((handlerSchema.accordingToEmptiness ?? false) && ['string', 'number', 'array', 'object'].includes(typeof handlerValue)){
         if( (typeof handlerValue === 'string' && handlerValue.trim() !== '' )
           || (typeof handlerValue === 'number' && handlerValue > 0 )
@@ -185,6 +186,11 @@ export default {
         dataSet = handlerValue
       } else {
         dataSet = __data_get(handlerSchema, notation, null)
+
+        // Boolean sources (checkboxes) look up items keyed 'true'/'false'; no match means no change, not []
+        if(typeof handlerValue === 'boolean' && Array.isArray(dataSet) && dataSet.length === 0){
+          dataSet = null
+        }
       }
 
       if(Array.isArray(dataSet) && (dataSet.length > 0)){

@@ -22,7 +22,7 @@ export default async function formatSet(args, model, schema, input, index = null
   if (!(handlerSchema.accordingToEmptiness ?? false) && Array.isArray(handlerValue) && handlerValue.length < 1)
     return
 
-  if (handlerValue) {
+  if (handlerValue || handlerValue === false) {
     let newValue = formatHelpers.getNewValue(setPropFormat, handlerValue, handlerSchema)
 
     if (newValue !== undefined && newValue !== null) {

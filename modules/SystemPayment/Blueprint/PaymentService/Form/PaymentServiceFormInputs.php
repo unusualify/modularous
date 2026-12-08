@@ -99,8 +99,7 @@ final class PaymentServiceFormInputs implements ModuleRouteInputsProvider
                         'label' => __('IBAN'),
                         'col' => ['cols' => 12, 'lg' => 6],
                         'rules' => '',
-                        // '_cached-rawRules' => 'required',
-                        '_cached-rules' => 'required',
+                        '_cached-rawRules' => 'required',
                     ],
                     [
                         'type' => 'text',
