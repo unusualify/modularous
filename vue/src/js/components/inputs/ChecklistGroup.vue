@@ -10,11 +10,11 @@
       <v-radio-group v-model="selectedGroup" direction="horizontal">
         <v-row>
           <v-col v-for="(details, name) in schema" :key="name">
-            <v-btn block class="v-input-checklist-group__btn"
+            <v-btn block class="v-input-checklist-group__btn text-uppercase"
               :variant="selectedGroup == name ? 'elevated' : 'outlined'"
               @click="selectedGroup=name">
               <template #prepend><v-radio :value="name"></v-radio></template>
-              {{ details.label.toUpperCase() }}
+              {{ details.label }}
             </v-btn>
           </v-col>
         </v-row>

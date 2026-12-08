@@ -31,7 +31,7 @@
             class="flex-grow-0"
           />
           <div>
-            <div class="v-input-radio-group__card-title">{{ item[itemTitle].toUpperCase() }}</div>
+            <div class="v-input-radio-group__card-title">{{ item[itemTitle] }}</div>
             <div v-if="item[descriptionTitle]"
               class="v-input-radio-group__card-description"
               v-html="item[descriptionTitle]"
@@ -51,7 +51,7 @@
           <template #prepend>
             <v-radio :value="item[itemValue]" :disabled="$attrs.disabled ?? false"></v-radio>
           </template>
-          {{ item[itemTitle].toUpperCase() }}
+          {{ item[itemTitle] }}
         </v-btn>
 
         <div v-if="!isCardVariant && item[descriptionTitle]" class="text-body-small pa-2" v-html="item[descriptionTitle]"></div>
@@ -150,6 +150,8 @@ const { input } = useInput(props, {
         font-size: 14px
         font-weight: 500
         line-height: 24px
+        // CSS uppercase honours the document `lang` (e.g. Turkish i → İ); JS toUpperCase() does not.
+        text-transform: uppercase
         color: rgb(var(--v-theme-primary))
 
       .v-input-radio-group__card-description
