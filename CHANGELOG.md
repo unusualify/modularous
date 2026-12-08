@@ -2,6 +2,39 @@
 
 All notable changes to `modularous` will be documented in this file
 
+## v12.12.2 - 2026-12-08
+
+### :rocket: Features
+
+- add drill-down registry slugs for role-scoped authorizations and unanswered messages by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/64de8c2ab258c1dd20236c20439400f97aab1248
+
+### :wrench: Bug Fixes
+
+- improve error handling and service exposure logic for published payment services by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/83cc41d13891d83f352c8eeab0374b00f2e72394
+- enforce allowedRoles for registry-resolved status filters by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/e94588cca1444f74f3a17135b6ef189c7f17ae82
+- send drill-down status and scopes from the URL; hide links on zero metrics by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/eb50def5f0c1ef4a485f749b3fd8a4c1af70004d
+- comment out return statement in hasLanguageBasedPrice method by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/9e164bfc9c4c11f3f8af9d5029349f6418a380f1
+- authorize message flag updates and pick latest message by id by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/f9f982f251cc14cbdd5f5a878a0998f063753d9b
+- correct casing in 'forgot-password' string and add new validation messages for required fields by @celikerde in https://github.com/unusualify/modularous/commit/4882eb64458bc4417e8598582788bcec58ce6756
+- update button and label styles to use text-uppercase class for consistency by @celikerde in https://github.com/unusualify/modularous/commit/c846f6a2b30e8e70508261eded6698db322acd70
+- remove unnecessary uppercase transformation for item titles and apply CSS text-transform for consistency by @celikerde in https://github.com/unusualify/modularous/commit/1150d5788ac75140d1e0881026e56055323471cc
+- allow chatable owner and guard creator-access check for non-creator chatables by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/ca1cde0a37a7eac97f4b802887ece6efc4698afb
+- keep toggled rules in sync with validation by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/762299b42a73cd2372ad6ef7d1b41dc84e9777a3
+- stop per-viewer default timezone from shifting dates by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/8a971f2da3dc0f03d6086629c380d06acaaf8766
+
+### :recycle: Refactors
+
+- resolve status slugs through a repository scope registry by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/a5f2a1b7e107b9877b197c976cbb7959dea31518
+
+### :lipstick: Styling
+
+- lint coding styles for v12.12.2 by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/ecedab03027a05038a1a53e31f9af15ae8c7a8ad
+
+### :white_check_mark: Testing
+
+- add tests for lastStatusAssignment date column validation and filtering by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/8cd06b9ebc1f132d7423209d611d612f426c7580
+- characterize filterScope and counts order; expose scopes on trait filters by @oguzhanbukcuoglu in https://github.com/unusualify/modularous/commit/4d26a635af076f2317db5587b3814a583cf986de
+
 ## v12.12.1 - 2026-12-03
 
 * fix(FeatureNotification): enhance editOnModal logic to prioritize mod… by @celikerde in https://github.com/unusualify/modularous/pull/453
