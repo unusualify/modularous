@@ -2,6 +2,7 @@
 
 namespace Unusualify\Modularous\Entities\Scopes;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\PermissionRegistrar;
@@ -165,7 +166,7 @@ trait AssignableScopes
     /**
      * Turn the date filter of scopeLastStatusAssignment into a parameterized SQL fragment on the `latest` alias.
      *
-     * @param  mixed  $dateRange  [start], [start, end], 'today', 'this_week' or 'this_month'
+     * @param mixed $dateRange [start], [start, end], 'today', 'this_week' or 'this_month'
      * @return array{sql: string, bindings: array<int, string>}|null
      *
      * @throws \InvalidArgumentException when the column is not whitelisted or a date is not parseable
@@ -236,7 +237,7 @@ trait AssignableScopes
         }
 
         try {
-            return \Carbon\Carbon::parse($value)->format('Y-m-d H:i:s');
+            return Carbon::parse($value)->format('Y-m-d H:i:s');
         } catch (\Throwable $e) {
             throw new \InvalidArgumentException('Invalid assignment date value.', previous: $e);
         }

@@ -277,7 +277,7 @@ trait ManageScopes
     /**
      * Scope additions for one registry slug. A slug the user may not see matches no rows; an unknown slug adds nothing.
      *
-     * @param  array<string, array{scopes: array<int, string>, allowedRoles?: array<int, string>|null}>  $registry
+     * @param array<string, array{scopes: array<int, string>, allowedRoles?: array<int, string>|null}> $registry
      * @return array<string, mixed>
      */
     protected function registeredSlugScopes(string $slug, array $registry): array
@@ -299,7 +299,7 @@ trait ManageScopes
     /**
      * Same role check the table counts use (Allowable::isAllowedItem), so a tab is listed only when its count is shown.
      *
-     * @param  array<int, string>|null  $allowedRoles  null means no role restriction
+     * @param array<int, string>|null $allowedRoles null means no role restriction
      */
     protected function isRegisteredFilterAllowed(?array $allowedRoles): bool
     {
