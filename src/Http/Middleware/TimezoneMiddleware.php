@@ -16,8 +16,12 @@ class TimezoneMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         $timezone = $this->resolveTimezone($request);
+
+        // Only remember the viewer's timezone. Do NOT change PHP's default timezone here:
+        // Eloquent reads/serializes naive DB datetimes in the default timezone, so a
+        // per-viewer default shifts stored dates (e.g. UTC midnight -> previous day).
+        // Use the stored timezone explicitly where a viewer-local value is needed.
         if ($timezone !== null) {
-            date_default_timezone_set($timezone);
             session()->put('modularous_timezone', $timezone);
         }
 
@@ -29,13 +33,16 @@ class TimezoneMiddleware
      */
     protected function resolveTimezone(Request $request): ?string
     {
+        // Fresh browser-sent values first; the session is only a fallback for requests
+        // that carry no timezone (e.g. API calls). Otherwise a stale session value would
+        // override the viewer's current timezone forever.
         $candidates = [
-            session('modularous_timezone'),
-            session('timezone'),
             $request->header('X-Timezone'),
             $request->input('_timezone'),
             // JS-set cookie is not Laravel-encrypted; read raw $_COOKIE.
             isset($_COOKIE['timezone']) ? urldecode((string) $_COOKIE['timezone']) : null,
+            session('modularous_timezone'),
+            session('timezone'),
         ];
 
         foreach ($candidates as $candidate) {

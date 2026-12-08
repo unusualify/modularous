@@ -42,10 +42,11 @@ if (! function_exists('getTimezoneList')) {
     function getTimeZoneList()
     {
         return Cache::rememberForever('timezones_list_collection', function () {
-            $timestamp = time();
+            $now = new DateTimeImmutable('now');
+            $timezone = [];
             foreach (timezone_identifiers_list(DateTimeZone::ALL) as $key => $value) {
-                date_default_timezone_set($value);
-                $timezone[$value] = $value . ' (UTC ' . date('P', $timestamp) . ')';
+                // Compute the offset without changing PHP's default timezone (that leaked into the request).
+                $timezone[$value] = $value . ' (UTC ' . $now->setTimezone(new DateTimeZone($value))->format('P') . ')';
             }
 
             return collect($timezone)->sortKeys();

@@ -10,7 +10,7 @@ use Unusualify\Modularous\Tests\TestCase;
 
 class TimezoneMiddlewareTest extends TestCase
 {
-    public function test_sets_timezone_from_x_timezone_header(): void
+    public function test_stores_timezone_from_x_timezone_header_in_session(): void
     {
         $request = Request::create('/dashboard', 'GET');
         $request->headers->set('X-Timezone', 'Europe/Istanbul');
@@ -18,11 +18,24 @@ class TimezoneMiddlewareTest extends TestCase
         $middleware = new TimezoneMiddleware;
         $middleware->handle($request, fn () => response('ok'));
 
-        $this->assertSame('Europe/Istanbul', date_default_timezone_get());
         $this->assertSame('Europe/Istanbul', session('modularous_timezone'));
     }
 
-    public function test_sets_timezone_from_browser_cookie(): void
+    public function test_does_not_change_php_default_timezone(): void
+    {
+        $previous = date_default_timezone_get();
+
+        $request = Request::create('/dashboard', 'GET');
+        $request->headers->set('X-Timezone', 'America/New_York');
+
+        $middleware = new TimezoneMiddleware;
+        $middleware->handle($request, fn () => response('ok'));
+
+        $this->assertSame('America/New_York', session('modularous_timezone'));
+        $this->assertSame($previous, date_default_timezone_get());
+    }
+
+    public function test_stores_timezone_from_browser_cookie(): void
     {
         $_COOKIE['timezone'] = 'America/New_York';
 
@@ -31,7 +44,6 @@ class TimezoneMiddlewareTest extends TestCase
             $middleware = new TimezoneMiddleware;
             $middleware->handle($request, fn () => response('ok'));
 
-            $this->assertSame('America/New_York', date_default_timezone_get());
             $this->assertSame('America/New_York', session('modularous_timezone'));
         } finally {
             unset($_COOKIE['timezone']);
@@ -60,6 +72,34 @@ class TimezoneMiddlewareTest extends TestCase
         $middleware = new TimezoneMiddleware;
         $middleware->handle($request, fn () => response('ok'));
 
-        $this->assertSame('Europe/Berlin', date_default_timezone_get());
+        $this->assertSame('Europe/Berlin', session('modularous_timezone'));
+    }
+
+    public function test_browser_cookie_overrides_stale_session_timezone(): void
+    {
+        session()->put('modularous_timezone', 'Europe/Istanbul');
+        $_COOKIE['timezone'] = 'America/New_York';
+
+        try {
+            $request = Request::create('/dashboard', 'GET');
+            $middleware = new TimezoneMiddleware;
+            $middleware->handle($request, fn () => response('ok'));
+
+            $this->assertSame('America/New_York', session('modularous_timezone'));
+        } finally {
+            unset($_COOKIE['timezone']);
+        }
+    }
+
+    public function test_x_timezone_header_overrides_stale_session_timezone(): void
+    {
+        session()->put('modularous_timezone', 'Europe/Berlin');
+
+        $request = Request::create('/dashboard', 'GET');
+        $request->headers->set('X-Timezone', 'Asia/Tokyo');
+        $middleware = new TimezoneMiddleware;
+        $middleware->handle($request, fn () => response('ok'));
+
+        $this->assertSame('Asia/Tokyo', session('modularous_timezone'));
     }
 }

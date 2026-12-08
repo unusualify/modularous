@@ -103,7 +103,7 @@
                     max-file-name-length="18"
                   />
                   <template v-else-if="(formInput.type === 'text' && formInput.ext === 'date') || (['input-date', 'date-input'].includes(formInput.type))">
-                    {{ processableModel?.[formInput.name] ? $d(processableModel[formInput.name], formInput.displayDateFormat ?? 'numeric') : '' }}
+                    {{ formatCalendarDate(processableModel?.[formInput.name], formInput.displayDateFormat ?? 'numeric') }}
                   </template>
                   <template v-else>
                     {{ processableModel?.[formInput.name] }}
@@ -273,7 +273,7 @@
 </template>
 
 <script>
-import { ref, reactive, computed, toRefs, nextTick, onMounted, onUnmounted, watch } from 'vue'
+import { ref, reactive, computed, toRefs, nextTick, onMounted, onUnmounted, watch, unref } from 'vue'
 import _ from 'lodash-es'
 import { useI18n } from 'vue-i18n'
 import { useStore } from 'vuex'
@@ -376,7 +376,20 @@ export default {
     },
   },
   setup (props, context) {
-    const { t } = useI18n()
+    const { t, locale } = useI18n()
+
+    // Stored date-only values are UTC midnight of the chosen day. Format them in UTC so the
+    // calendar day does not shift for viewers west of UTC (e.g. New York shows the day before).
+    const formatCalendarDate = (value, format = 'numeric') => {
+      if (!value) return ''
+      const date = new Date(value)
+      if (isNaN(date.getTime())) return ''
+      const styles = { short: 'short', medium: 'medium', long: 'long', full: 'full' }
+      const options = styles[format]
+        ? { dateStyle: styles[format] }
+        : { year: 'numeric', month: 'numeric', day: 'numeric' }
+      return new Intl.DateTimeFormat(unref(locale) || undefined, { ...options, timeZone: 'UTC' }).format(date)
+    }
     const store = useStore()
     const { hasRoles } = useAuthorization()
     const DynamicModal = useDynamicModal()
@@ -903,6 +916,7 @@ export default {
     return {
       ...Input,
       ...toRefs(states),
+      formatCalendarDate,
       formSchema,
       processModel,
       reasonMenuOpen,
