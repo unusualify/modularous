@@ -46,6 +46,7 @@
                 :protected-last-step-model="protectedLastStepModel"
                 :final-form-title="finalFormTitle"
                 :final-form-subtitle="finalFormSubtitle"
+                :is-item-disabled="isFinalFormItemDisabled"
                 @final-form-action="handleFinalFormAction"
               />
               <div v-else-if="lastFormPreviewLoading && isLastStep"
@@ -548,6 +549,31 @@
 
         return result
       },
+      // formField.disabledBy: { itemKey, modelNotation, values }
+      // Disabled when item[itemKey] is truthy and the model value at modelNotation is one of values
+      isFinalFormItemDisabled(item) {
+        const disabledBy = this.finalFormFields.find((field) => field.modelNotation === item.form_field_notation)?.disabledBy
+
+        if(!disabledBy || !item[disabledBy.itemKey])
+          return false
+
+        const selected = get(this.models, disabledBy.modelNotation.replace('{form_field_id}', item.form_field_id))
+
+        return disabledBy.values.some((value) => String(value) === String(selected))
+      },
+      // Drop earlier selections that the current models no longer allow
+      removeDisabledFinalFormItems() {
+        this.lastFormPreview.filter(this.isFinalFormItemDisabled).forEach((item) => {
+          const sourceKey = item._fieldFormatSourceKey ?? 'id'
+          const uniqueKey = item._fieldFormatUniqueKey ?? 'id'
+          const matches = (value) => (isObject(value) ? value[uniqueKey] : value) === item[sourceKey]
+
+          if((this.protectedLastStepModel[item.fieldName] ?? []).some(matches))
+            return
+
+          this.lastStepModel[item.fieldName] = (this.lastStepModel[item.fieldName] ?? []).filter((value) => !matches(value))
+        })
+      },
       handleFinalFormAction({index, event}) {
         // const data = this.previewFormData[index]
         const data = this.lastFormPreview[index]
@@ -735,6 +761,7 @@
           }
 
           this.$cachePut(formFieldKey, formFieldValues)
+          this.removeDisabledFinalFormItems()
 
         }
 
