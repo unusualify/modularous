@@ -69,6 +69,7 @@
                 :variant="fieldSelected(data) ? 'outlined' : 'flat'"
                 :prepend-icon="fieldSelected(data) ? 'mdi-minus-circle-outline' : 'mdi-plus-circle-outline'"
                 :readonly="isReadOnly(data)"
+                :disabled="!fieldSelected(data) && isItemDisabled(data)"
                 @click="$emit('final-form-action', {
                   index: index,
                   event: !fieldSelected(data)
@@ -122,6 +123,10 @@ export default {
     protectedLastStepModel: {
       type: Object,
       default: () => {}
+    },
+    isItemDisabled: {
+      type: Function,
+      default: () => false
     }
   },
   computed: {
