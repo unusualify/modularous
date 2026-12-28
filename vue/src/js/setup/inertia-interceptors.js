@@ -2,6 +2,7 @@ import { router } from '@inertiajs/vue3'
 import store from '@/store'
 import { CONFIG } from '@/store/mutations'
 import { redirectToLoginFullPage } from '@/utils/authRedirect'
+import { getCurrentLocale } from '@/utils/locale'
 
 /**
  * Setup Inertia request interceptors
@@ -44,6 +45,29 @@ export function setupInertiaInterceptors() {
     // Handle progress updates if needed
     // console.log('Inertia request progress:', event.detail.progress)
   })
+
+  // Fires on every page change, including browser back/forward
+  router.on('navigate', (event) => {
+    reloadOnLocaleMismatch(event.detail.page)
+  })
+}
+
+/**
+ * Reload when a page was rendered in another locale than this document.
+ *
+ * Back/forward restores props from browser history without a request, so after a
+ * language change the server-translated props (sidebar, titles) are still in the
+ * old language. A reload renders both sides from the same request, so it cannot loop.
+ *
+ * @param {Object} page Inertia page object
+ */
+function reloadOnLocaleMismatch(page) {
+  const pageLocale = page?.props?.config?.locale
+  const documentLocale = getCurrentLocale()
+
+  if (pageLocale && documentLocale && pageLocale !== documentLocale) {
+    window.location.reload()
+  }
 }
 
 /**
