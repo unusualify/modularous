@@ -29,6 +29,7 @@ class ModularousProvider extends ServiceProvider
         ArtisanRunnerServiceProvider::class,
         ModuleRouteInspectServiceProvider::class,
         ModuleRoutePresentationServiceProvider::class,
+        PaymentServiceProvider::class,
 
         // AuthServiceProvider::class,
         // ValidationServiceProvider::class,
