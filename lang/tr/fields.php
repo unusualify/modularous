@@ -24,6 +24,7 @@ return [
     'day' => 'gün | {n} gün | {count} gün',
     'delete' => 'Kaldır',
     'description' => 'Açıklama',
+    'Description' => 'Açıklama',
     'duplicate' => 'Kopyala',
     'edit' => 'Düzenle',
     'edit-item' => '{item} Düzenle',

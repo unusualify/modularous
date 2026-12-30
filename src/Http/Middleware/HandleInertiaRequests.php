@@ -56,6 +56,8 @@ class HandleInertiaRequests extends Middleware
                 'app_name' => config('app.name'),
                 'js_namespace' => modularousConfig('js_namespace'),
                 'timezone' => modularousConfig('timezone'),
+                // Compared with the document locale to detect pages restored from history after a language change.
+                'locale' => modularousConfig('locale'),
             ],
             'endpoints' => fn () => $request->attributes->get('endpoints', new \StdClass),
 

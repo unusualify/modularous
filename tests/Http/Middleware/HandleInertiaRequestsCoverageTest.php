@@ -46,6 +46,7 @@ class HandleInertiaRequestsCoverageTest extends TestCase
         Modularous::shouldReceive('getAuthGuardName')->andReturn('modularous');
         Config::set('modularous.js_namespace', 'Modularous');
         Config::set('modularous.timezone', 'UTC');
+        Config::set('modularous.locale', 'tr');
         Config::set('modularous.enabled.media-library', false);
         Config::set('modularous.enabled.file-library', false);
         Config::set('modularous.ui_settings.sidebar', ['width' => 260]);
@@ -74,6 +75,7 @@ class HandleInertiaRequestsCoverageTest extends TestCase
         $this->assertSame('hi', ($shared['flash']['message'])());
         $this->assertSame([['text' => 'warn']], ($shared['flash']['warnings'])());
         $this->assertSame('Modularous', $shared['config']['js_namespace']);
+        $this->assertSame('tr', $shared['config']['locale']);
         $this->assertSame([], ($shared['authorization'])());
         $this->assertSame(['enabled' => false, 'label' => null], ($shared['staging'])());
 

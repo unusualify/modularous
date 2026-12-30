@@ -138,8 +138,8 @@
                 </div>
 
                 <!-- Empty state message -->
-                <div v-if="items.length === 0 && emptyMessage" class="ue-list-section__row ue-list-section__row--empty">
-                  <div class="ue-list-section__cell">{{ emptyMessage }}</div>
+                <div v-if="items.length === 0 && resolvedEmptyMessage" class="ue-list-section__row ue-list-section__row--empty">
+                  <div class="ue-list-section__cell">{{ resolvedEmptyMessage }}</div>
                 </div>
 
                 <slot name="after-items"></slot>
@@ -278,8 +278,8 @@
         </div>
 
         <!-- Empty state message -->
-        <div v-if="items.length === 0 && emptyMessage" class="ue-list-section__row ue-list-section__row--empty">
-          <div class="ue-list-section__cell">{{ emptyMessage }}</div>
+        <div v-if="items.length === 0 && resolvedEmptyMessage" class="ue-list-section__row ue-list-section__row--empty">
+          <div class="ue-list-section__cell">{{ resolvedEmptyMessage }}</div>
         </div>
 
         <slot name="after-items"></slot>
@@ -291,6 +291,7 @@
 <script setup>
 import { computed, useSlots, ref } from 'vue'
 import { get } from 'lodash-es'
+import { useI18n } from 'vue-i18n'
 
 import { useFormatter } from '@/hooks'
 
@@ -348,7 +349,7 @@ const props = defineProps({
   },
   emptyMessage: {
     type: String,
-    default: 'No items to display'
+    default: undefined
   },
   striped: {
     type: Boolean,
@@ -414,6 +415,13 @@ const emit = defineEmits(['update:modelValue'])
 const slots = useSlots()
 
 const { handleFormatter } = useFormatter()
+
+const { t } = useI18n({ useScope: 'global' })
+
+// Falls back to the localized default only when omitted; an empty string still hides the row
+const resolvedEmptyMessage = computed(() => props.emptyMessage === undefined
+  ? t('No items to display')
+  : props.emptyMessage)
 
 const internalPanelState = ref(undefined)
 const isExpanded = ref(false)
