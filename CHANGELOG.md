@@ -2,6 +2,23 @@
 
 All notable changes to `modularous` will be documented in this file
 
+## v12.13.0 - 2026-12-30
+
+### :rocket: Features
+
+- resolve 'today' keyword in min/max attributes to browser local date by @celikerde in https://github.com/unusualify/modularous/commit/609a619e4ecb02beb48e0bccf3a94d280c6e0cb3
+
+### :wrench: Bug Fixes
+
+- support disabling final form items based on field dependencies and remove disallowed selections by @celikerde in https://github.com/unusualify/modularous/commit/8af68f3e0b08961e049dcc1b85122c3a04456f3d
+- add missing English and Turkish translation keys by @celikerde in https://github.com/unusualify/modularous/commit/b0b14d5a1eae83ee3d13c5fb9cd5ce7399223c9a
+- localize default empty message in ListSection component by @celikerde in https://github.com/unusualify/modularous/commit/4cc52c3b1a2467886a5f5d105999333c2bb25016
+- reload page on locale mismatch to handle browser history restoration by @celikerde in https://github.com/unusualify/modularous/commit/496438398c8753c70287c021f36a8d845d32634d
+
+### :white_check_mark: Testing
+
+- add tests for locale sharing, list section empty state, and inertia navigation interceptor by @celikerde in https://github.com/unusualify/modularous/commit/e08f49795eb2ba7a80310e0d58831b27287cf547
+
 ## v12.12.2 - 2026-12-08
 
 ### :rocket: Features
@@ -1891,7 +1908,7 @@ All notable changes to `modularous` will be documented in this file
 
 ### :rocket: Features
 
-- add WellPrint component for formatted text \n and hypertext links handling by @celikerde in https://github.com/unusualify/modularous/commit/c9d5ec9f54e0d423ed54486737221da74889cb79
+- add WellPrint component for formatted text \\n and hypertext links handling by @celikerde in https://github.com/unusualify/modularous/commit/c9d5ec9f54e0d423ed54486737221da74889cb79
 
 ### :recycle: Refactors
 
@@ -2088,7 +2105,7 @@ All notable changes to `modularous` will be documented in this file
 - remove commented-out code and simplify spreadable input key check for clarity by @OoBook in https://github.com/unusualify/modularous/commit/a6175abd9aad4fb5abbd0442533feab90f93e419
 - improve input handling and simplify tag processing logic in afterSaveTagsTrait and getFormFieldsTagsTrait methods by @OoBook in https://github.com/unusualify/modularous/commit/f8c8505a50e4ddf5b5886bd395ae7307cac0c331
 - unify slug handling methods and improve slug attribute retrieval by @OoBook in https://github.com/unusualify/modularous/commit/ded28efa03b6a7cfb09d94671ef0abc87a0b63b0
-- update query type hints from Query\Builder to Eloquent\Builder for improved clarity by @OoBook in https://github.com/unusualify/modularous/commit/fe52b4acb7c4796c9dd714fa3b70a86951b99675
+- update query type hints from Query\\Builder to Eloquent\\Builder for improved clarity by @OoBook in https://github.com/unusualify/modularous/commit/fe52b4acb7c4796c9dd714fa3b70a86951b99675
 
 ### :lipstick: Styling
 
@@ -2109,7 +2126,7 @@ All notable changes to `modularous` will be documented in this file
 - remove 'translations' from defined relations assertions for clarity by @OoBook in https://github.com/unusualify/modularous/commit/30eb9907ebb2d6f0d2e1dcfd492b622e124b984d
 - add comprehensive unit tests for slug generation, updates, and retrieval across multiple locales by @OoBook in https://github.com/unusualify/modularous/commit/289caa0755b67aa596c182a4e154dd236304e81f
 - add unit tests for collation selection logic and query handling by @OoBook in https://github.com/unusualify/modularous/commit/2ccdefef0c2d4b3ab781448e2ba270d3c3e928c3
-- replace Query\Builder with Eloquent\Builder in mock setups for consistency by @OoBook in https://github.com/unusualify/modularous/commit/88d5ff78e08b5eaa050b214928386b8e89f28cf2
+- replace Query\\Builder with Eloquent\\Builder in mock setups for consistency by @OoBook in https://github.com/unusualify/modularous/commit/88d5ff78e08b5eaa050b214928386b8e89f28cf2
 
 ### :package: Build
 
@@ -2173,7 +2190,7 @@ All notable changes to `modularous` will be documented in this file
 - update filterEndpoint assignment to use null coalescing operator and remove commented-out code for clarity by @OoBook in https://github.com/unusualify/modularous/commit/4d86cc8ea6695d7dd890e4ab031be05cc4f7a9c7
 - update getRouteActionUrl to append query parameters for replacements in URL generation by @OoBook in https://github.com/unusualify/modularous/commit/8c990e33aa435b865e24dd35c9c55eaeee96f6d5
 - enhance user creation by including surname and name handling from OAuth response by @OoBook in https://github.com/unusualify/modularous/commit/8dcc54a8990957cee85f90189dbc6e78f1e9e743
-- update TestModel class to extend from Unusualify\Modularous\Entities\Model for proper functionality by @OoBook in https://github.com/unusualify/modularous/commit/4e83984c1d1e7f29a188aa0e3e7914743424c228
+- update TestModel class to extend from Unusualify\\Modularous\\Entities\\Model for proper functionality by @OoBook in https://github.com/unusualify/modularous/commit/4e83984c1d1e7f29a188aa0e3e7914743424c228
 - update PaymentStatus namespace to use Modularous entity for consistency by @OoBook in https://github.com/unusualify/modularous/commit/e730d99c8633ff2038e517596936ab661cd4ad05
 - update color assertion for PROVISION status from 'secondary' to 'info' by @OoBook in https://github.com/unusualify/modularous/commit/4be9a3ac798466aaf63afc571e464e3278b6febc
 
@@ -5305,7 +5322,7 @@ All notable changes to `modularous` will be documented in this file
 - fix tr border radius of Table.vue and add merge config fields by @OoBook in https://github.com/unusualify/modularous/commit/7f92c6a476053a2579be3fd79a5ce18e97cfb2ae
 - :ambulance: change isEditing variable from Number to Boolean by @OoBook in https://github.com/unusualify/modularous/commit/c06f8a21967824bd4afce6e2cb0eaa5618a2ba06
 - fix serializeParameters recursive call by @OoBook in https://github.com/unusualify/modularous/commit/5a5645fb3a62e2135225a455943582d9031de6dd
-- handle getSchema recursive if only its type is in [wrap,group,repeater, input-repeater] by @OoBook in https://github.com/unusualify/modularous/commit/a60aed228c9a51dc3aa971001132b20d7b6623d4
+- handle getSchema recursive if only its type is in \[wrap,group,repeater, input-repeater\] by @OoBook in https://github.com/unusualify/modularous/commit/a60aed228c9a51dc3aa971001132b20d7b6623d4
 - add isEditing prop in order to pass Form components by @OoBook in https://github.com/unusualify/modularous/commit/22cc259a09ccef408bacea559d61097f70b775c3
 - :bug: auth pages responsive design fixes with global button and input styling updates by @gunesbizim in https://github.com/unusualify/modularous/commit/65ada8085172ac4f96c237d6f4ebc926d002f77b
 - :bug: fixed the issue where createOnModal is false for add button but still shown by @gunesbizim in https://github.com/unusualify/modularous/commit/7b8bd65fb6339048f266f678f0a42d106e08b700
