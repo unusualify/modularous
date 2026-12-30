@@ -1,5 +1,5 @@
 <script setup>
-  import { ref, computed, onMounted, watch } from 'vue'
+  import { ref, computed, onMounted, watch, useAttrs } from 'vue'
   import { useI18n } from 'vue-i18n'
   import {
     useInput,
@@ -92,6 +92,26 @@
     }
   })
 
+  // `min` / `max` accept the keyword 'today', resolved to the browser's local date.
+  // A date computed on the server is in the server's timezone and can block (or allow)
+  // the wrong day for viewers in other timezones.
+  const attrs = useAttrs()
+
+  const localToday = () => {
+    const now = new Date()
+    const pad = (n) => String(n).padStart(2, '0')
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
+  }
+
+  const resolveDateKeyword = (value) => value === 'today' ? localToday() : value
+
+  const pickerAttrs = computed(() => {
+    const resolved = { ...attrs }
+    if (resolved.min !== undefined) resolved.min = resolveDateKeyword(resolved.min)
+    if (resolved.max !== undefined) resolved.max = resolveDateKeyword(resolved.max)
+    return resolved
+  })
+
   const {requiredRule, minRule, futureDateRule, dateRule, invokeRule} = useValidation(props)
   const { t, d } = useI18n()
   const DynamicModal = useDynamicModal()
@@ -111,7 +131,7 @@
         :density="density"
         :label="label"
         :variant="variant"
-        v-bind="$attrs"
+        v-bind="pickerAttrs"
         :rules="[]"
         :error="defaultSlot.isValid?.value === false"
         hide-details
