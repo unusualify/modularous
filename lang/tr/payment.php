@@ -23,6 +23,9 @@ return [
     'paid-item' => 'Ödenen :item',
     'payment-service' => 'Ödeme Servisi',
 
+    'pending-description' => 'Ödemeniz işleniyor. Lütfen tekrar ödeme yapmayın, ödeme sağlayıcısı onayladığında durum güncellenecektir.',
+    'pending-title' => 'Ödeme İşleniyor',
+
     'select-currency' => 'Lütfen bir para birimi seçin',
     'select-currency-to-continue' => 'Devam etmek için lütfen bir para birimi seçin',
     'select-payment-method' => 'Lütfen bir ödeme yöntemi seçin',

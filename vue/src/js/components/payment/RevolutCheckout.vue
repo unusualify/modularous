@@ -27,6 +27,7 @@ import { ref, watch } from 'vue';
 import RevolutCheckout from '@revolut/checkout';
 
 import { useDynamicModal } from '@/hooks';
+import { redirector } from '@/utils/response';
 
 export default {
   props: {
@@ -77,10 +78,9 @@ export default {
             status: 'success',
           }).then((response) => {
             if(response.status === 200) {
-              if(response.data.variant === 'success') {
-                if(response.data.redirector) {
-                  redirector(response.data);
-                }
+              // The server decides the result (paid or still processing) and where to continue
+              if(response.data.redirector) {
+                redirector(response.data);
               }
             }
           }).finally(() => {

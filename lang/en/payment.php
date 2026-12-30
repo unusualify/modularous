@@ -23,6 +23,9 @@ return [
     'paid-item' => 'Paid :item',
     'payment-service' => 'Payment Service',
 
+    'pending-description' => 'Your payment is being processed. Please do not pay again, the status will be updated once the payment provider confirms it.',
+    'pending-title' => 'Payment Processing',
+
     'select-currency' => 'Please select a currency',
     'select-currency-to-continue' => 'Please select a currency to continue',
     'select-payment-method' => 'Please select a payment method',

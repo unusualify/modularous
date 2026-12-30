@@ -39,8 +39,12 @@ sidebarTitle: Revolut Checkout
 1. On mount, the Revolut SDK initialises and mounts a card field inside `#embed-form`.
 2. When the user clicks **Pay**, the card field is submitted to Revolut.
 3. On success, a processing overlay modal is shown and `completeUrl` is called with `status=success`.
-4. If the backend returns `variant: 'success'`, the user is redirected to the URL in the response.
+4. The backend ignores the reported status and reads the order from Revolut. It is marked as paid only if the state, amount, currency and order reference match. The user is then redirected with a paid or still-processing message.
 5. On failure, a `ue-error-card` modal is opened with the error details.
+
+### Webhook
+
+Register `route('admin.system.system_payment.payment.webhook.revolut')` in Revolut for the `ORDER_COMPLETED` event. It completes payments whose browser was closed before step 3 finished. Only the `order_id` is read from the webhook; the order itself is always fetched from Revolut.
 
 ## `ue-revolut-checkout-modal`
 

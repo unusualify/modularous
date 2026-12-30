@@ -20,6 +20,8 @@ use Unusualify\Modularous\Facades\CurrencyExchange;
 use Unusualify\Modularous\Facades\Filepond;
 use Unusualify\Modularous\Facades\Modularous;
 use Unusualify\Modularous\Services\MessageStage;
+use Unusualify\Modularous\Services\Payment\PaymentConfirmationService;
+use Unusualify\Modularous\Services\Payment\RevolutOrderVerifier;
 use Unusualify\Payable\Payable;
 
 class PriceController extends Controller
@@ -628,26 +630,25 @@ class PriceController extends Controller
         return $resp;
     }
 
-    public function response(Request $request)
+    /**
+     * Shows the payment result. The request only selects the payment, its status is never trusted.
+     */
+    public function response(Request $request, PaymentConfirmationService $confirmation)
     {
-        $payment = null;
-        $modularousPayload = new \stdClass;
-        if ($request->get('id')) {
-            $payment = Payment::find($request->get('id'));
-            if ($payment && $payment->parameters) {
-                $modularousPayload = $payment->parameters->modularous ?? new \stdClass;
-                if (isset($modularousPayload->locale)) {
-                    app()->setLocale($modularousPayload->locale);
-                }
-            }
-        }
-        $color = 'error';
-        $title = __('payment.error-title');
-        $description = __('payment.failed-description');
-        $icon = 'mdi-alert-circle-outline';
-        $modalProps = [];
+        $payment = Payment::find($request->input('id'));
 
-        if ($request->status == 'success') {
+        abort_if(! $payment, 404);
+
+        $modularousPayload = $payment->parameters->modularous ?? new \stdClass;
+
+        if (isset($modularousPayload->locale)) {
+            app()->setLocale($modularousPayload->locale);
+        }
+
+        $reportedSuccess = $request->input('status') == 'success';
+        $status = $confirmation->confirm($payment, attempts: $reportedSuccess ? 3 : 1);
+
+        if ($status === PaymentStatus::COMPLETED) {
             $color = 'success';
             $title = __('payment.success-title');
             $description = __('payment.success-description');
@@ -656,52 +657,58 @@ class PriceController extends Controller
                 'noCancelButton' => true,
                 'confirmText' => __('Continue'),
             ];
-
-            if ($payment->status !== PaymentStatus::COMPLETED) {
-                $payment->update([
-                    'status' => PaymentStatus::COMPLETED,
-                ]);
-            } else {
-                $payment->touch();
-            }
-            $payment->refresh();
-
-            if ($payment) {
-                PaymentCompleted::dispatch($payment);
-                // $newPrice = $payment->price->replicate();
-                // $newPrice->saveQuietly();
-
-                // $newPrice->update([
-                //     'raw_amount' => 0,
-                //     'discount_percentage' => 0,
-                //     'vat_amount' => 0,
-                // ]);
-            }
+        } elseif ($reportedSuccess && $status === PaymentStatus::PENDING && $payment->payment_gateway === RevolutOrderVerifier::GATEWAY) {
+            // Redirect gateways have a final result here, only Revolut can still be processing.
+            $color = 'info';
+            $title = __('payment.pending-title');
+            $description = __('payment.pending-description');
+            $icon = 'mdi-progress-clock';
+            $modalProps = [
+                'noCancelButton' => true,
+                'confirmText' => __('Continue'),
+            ];
         } else {
-            $payment->touch();
-            $payment->refresh();
-
-            if ($payment) {
-                PaymentFailed::dispatch($payment);
-            }
+            $color = 'error';
+            $title = __('payment.error-title');
+            $description = __('payment.failed-description');
+            $icon = 'mdi-alert-circle-outline';
             $modalProps = [
                 'noConfirmButton' => true,
             ];
+
+            if ($confirmation->isOpen($payment)) {
+                $payment->touch();
+                PaymentFailed::dispatch($payment);
+            }
         }
+
+        $redirector = merge_url_query($modularousPayload->previous_url ?? route('admin.dashboard'), [
+            'modalService' => modularous_modal_service($color, $icon, $title, $description, $modalProps),
+        ]);
 
         if ($request->ajax()) {
             return response()->json([
                 'variant' => $color,
                 'message' => $description,
                 'timeout' => 1000,
-                'redirector' => merge_url_query($modularousPayload->previous_url ?? route('admin.dashboard'), [
-                    'modalService' => modularous_modal_service($color, $icon, $title, $description, $modalProps),
-                ]),
+                'redirector' => $redirector,
             ]);
         }
 
-        return redirect(merge_url_query($modularousPayload->previous_url ?? route('admin.dashboard'), [
-            'modalService' => modularous_modal_service($color, $icon, $title, $description, $modalProps),
-        ]));
+        return redirect($redirector);
+    }
+
+    /**
+     * Revolut webhook. Only the order id is used, the order itself is read from Revolut.
+     */
+    public function revolutWebhook(Request $request, PaymentConfirmationService $confirmation)
+    {
+        $data = $request->validate([
+            'order_id' => 'required|string|max:100',
+        ]);
+
+        $confirmation->confirmRevolutOrder($data['order_id']);
+
+        return response()->noContent();
     }
 }

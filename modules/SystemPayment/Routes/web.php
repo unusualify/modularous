@@ -31,7 +31,8 @@ Route::controller(PriceController::class)->group(function () {
     Route::group([
         'excluded_middleware' => ['web'],
     ], function () {
-        Route::post('/response', 'response')->name('payment.response');
+        Route::post('/response', 'response')->middleware('throttle:60,1')->name('payment.response');
+        Route::post('/webhooks/revolut', 'revolutWebhook')->middleware('throttle:120,1')->name('payment.webhook.revolut');
     });
 
 });
