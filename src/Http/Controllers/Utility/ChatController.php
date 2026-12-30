@@ -4,7 +4,6 @@ namespace Unusualify\Modularous\Http\Controllers\Utility;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Modules\SystemNotification\Events\ChatableMessageSynced;
 use Unusualify\Modularous\Entities\Chat;
@@ -82,19 +81,6 @@ class ChatController extends Controller
         $attachments = $request->get('attachments', []);
 
         $chatMessage = $chat->messages()->create($request->only('content'));
-
-        // TEMP-DEBUG (created_at investigation): remove once the cause of wrong created_at is found
-        Log::info('chat.store.timestamps', [
-            'message_id' => $chatMessage->getKey(),
-            'chat_id' => $chat->id,
-            'user_id' => $request->user()?->getAuthIdentifier(),
-            'php_now' => now()->toDateTimeString(),
-            'php_tz' => date_default_timezone_get(),
-            'app_tz' => config('app.timezone'),
-            'model_created_at' => $chatMessage->getRawOriginal('created_at'),
-            'model_updated_at' => $chatMessage->getRawOriginal('updated_at'),
-            'db_created_at' => ChatMessage::query()->whereKey($chatMessage->getKey())->value('created_at'),
-        ]);
 
         if ($attachments) {
             Filepond::saveFile($chatMessage, $attachments, 'attachments');
